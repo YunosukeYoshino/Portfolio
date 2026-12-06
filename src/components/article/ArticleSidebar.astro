@@ -37,6 +37,7 @@ const { backUrl = '/article/page/1', backLabel = 'Writing' } = Astro.props
     id="back-to-top-btn"
     type="button"
     class="pointer-events-auto fixed bottom-16 left-12 flex items-center gap-2 w-fit text-sm font-medium text-ink-label hover:text-ink transition-[opacity,filter] duration-300 opacity-0 blur-[4px] pointer-events-none cursor-pointer px-3 py-2 -mx-3 -my-2 rounded"
+    inert
   >
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -67,9 +68,11 @@ const { backUrl = '/article/page/1', backLabel = 'Writing' } = Astro.props
       if (window.scrollY > 300) {
         btn.classList.remove('opacity-0', 'blur-[4px]', 'pointer-events-none')
         btn.classList.add('opacity-100', 'blur-none')
+        btn.inert = false
       } else {
         btn.classList.add('opacity-0', 'blur-[4px]', 'pointer-events-none')
         btn.classList.remove('opacity-100', 'blur-none')
+        btn.inert = true
       }
     }
 

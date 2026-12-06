@@ -39,6 +39,27 @@ describe('back-to-top scroll respects prefers-reduced-motion (#111)', () => {
   })
 })
 
+describe('hidden back-to-top button is inert', () => {
+  it('emits the inert attribute in the initial HTML (hidden at scrollY=0)', () => {
+    const buttonMatch =
+      articleSidebarSource.match(/<button[\s\S]*?id="back-to-top-btn"[\s\S]*?>/) ??
+      articleSidebarSource.match(/<button[\s\S]*?>/)
+    expect(buttonMatch).not.toBeNull()
+    expect(buttonMatch?.[0]).toMatch(/\binert\b/)
+  })
+
+  it('toggles inert on the same scrollY > 300 threshold as the visibility classes', () => {
+    expect(articleSidebarSource).toMatch(/btn\.inert = false/)
+    expect(articleSidebarSource).toMatch(/btn\.inert = true/)
+    const scrollCheckIndex = articleSidebarSource.indexOf('window.scrollY > 300')
+    const inertFalseIndex = articleSidebarSource.indexOf('btn.inert = false')
+    const inertTrueIndex = articleSidebarSource.indexOf('btn.inert = true')
+    expect(scrollCheckIndex).toBeGreaterThan(-1)
+    expect(inertFalseIndex).toBeGreaterThan(scrollCheckIndex)
+    expect(inertTrueIndex).toBeGreaterThan(inertFalseIndex)
+  })
+})
+
 describe('list-item wrapper transition scoped to opacity/filter (#111)', () => {
   it('index.astro list rows transition only opacity and filter (the sibling-dim effect), not all properties', () => {
     expect(indexSource).not.toContain('transition-all')
