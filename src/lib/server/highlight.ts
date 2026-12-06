@@ -116,8 +116,12 @@ function decodeHtmlEntities(text: string): string {
   }
 
   return text.replace(/&(?:#x([0-9a-fA-F]+)|#(\d+)|(\w+));/g, (entity, hex, dec, named) => {
-    if (hex) return String.fromCharCode(Number.parseInt(hex, 16))
-    if (dec) return String.fromCharCode(Number.parseInt(dec, 10))
+    if (hex || dec) {
+      const codePoint = Number.parseInt(hex ?? dec, hex ? 16 : 10)
+      return codePoint >= 0x10000 && codePoint <= 0x10ffff
+        ? String.fromCodePoint(codePoint)
+        : String.fromCharCode(codePoint)
+    }
     if (named) return entities[`&${named};`] || entity
     return entity
   })
