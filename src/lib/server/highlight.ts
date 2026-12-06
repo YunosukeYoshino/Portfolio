@@ -80,7 +80,7 @@ export async function highlightContentCore(html: string): Promise<string> {
         lang: detectedLang,
         theme: 'github-dark-default',
       })
-      result = result.replace(fullMatch, highlighted)
+      result = result.replace(fullMatch, () => highlighted)
     } catch {
       // Fallback: keep original content if highlighting fails
     }
