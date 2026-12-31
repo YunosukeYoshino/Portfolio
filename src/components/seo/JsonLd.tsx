@@ -1,18 +1,24 @@
-import { DEFAULT_SITE_DESCRIPTION, SITE_NAME, SITE_URL, toCanonicalUrl } from '@/lib/siteMetadata'
+import {
+  AUTHOR_JOB_TITLE,
+  AUTHOR_NAME,
+  DEFAULT_SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+  SOCIAL_LINKS,
+  WRITING_DESCRIPTION,
+  toCanonicalUrl,
+} from '@/lib/siteMetadata'
 
 // Structured data generators
 export const createPersonSchema = () => ({
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Yunosuke Yoshino',
-  description: 'フロントエンドエンジニア。React、Next.js、モダンなWeb技術を専門としています。',
+  name: AUTHOR_NAME,
+  description:
+    'フルスタックエンジニア。React、Astro、TypeScriptによるWebアプリ開発と、AIアプリ・ワークフロー自動化を専門としています。',
   url: SITE_URL,
-  sameAs: [
-    'https://github.com/YunosukeYoshino',
-    'https://www.linkedin.com/in/yunosukeyoshino',
-    'https://twitter.com/YunosukeYoshino',
-  ],
-  jobTitle: 'フロントエンドエンジニア',
+  sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin, SOCIAL_LINKS.twitter],
+  jobTitle: AUTHOR_JOB_TITLE,
   worksFor: {
     '@type': 'Organization',
     name: 'フリーランス',
@@ -23,8 +29,8 @@ export const createPersonSchema = () => ({
     'Astro',
     'TypeScript',
     'JavaScript',
-    'フロントエンド開発',
-    'UI/UX デザイン',
+    'フルスタック開発',
+    'AI アプリ開発',
     'AI エージェント',
     'MCP (Model Context Protocol)',
     'n8n / 自動化ワークフロー',
@@ -35,8 +41,8 @@ export const createProfilePageSchema = () => ({
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
   url: toCanonicalUrl('/about'),
-  name: 'About Yunosuke Yoshino',
-  description: 'フロントエンドエンジニア Yunosuke Yoshino のプロフィール、経歴、専門分野、FAQ。',
+  name: `About ${AUTHOR_NAME}`,
+  description: `${AUTHOR_JOB_TITLE} ${AUTHOR_NAME} のプロフィール、経歴、専門分野、FAQ。`,
   inLanguage: 'ja-JP',
   mainEntity: createPersonSchema(),
 })
@@ -68,9 +74,8 @@ export const createWebsiteSchema = () => ({
 export const createBlogSchema = () => ({
   '@context': 'https://schema.org',
   '@type': 'Blog',
-  name: 'Yunosuke Yoshinoの技術ブログ',
-  description:
-    'フロントエンド開発、UI/UXデザイン、モダンなWeb技術について書いた技術記事をまとめています。',
+  name: `${AUTHOR_NAME}の技術ブログ`,
+  description: WRITING_DESCRIPTION,
   url: toCanonicalUrl('/article'),
   inLanguage: 'ja-JP',
   author: createPersonSchema(),

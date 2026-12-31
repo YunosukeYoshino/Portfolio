@@ -2,9 +2,10 @@
 import Layout from '../layouts/Layout.astro'
 import JsonLdScript from '@/components/seo/JsonLdScript.astro'
 import { createProfilePageSchema, createFAQSchema } from '@/components/seo/JsonLd'
+import { AUTHOR_NAME } from '@/lib/siteMetadata'
 
 const description =
-  'アパレル販売からフロントエンドエンジニアへ転身したYunosuke Yoshinoの経歴。React、Astroを活用したモダンなWeb開発と、AIエージェンティックコーディングによる業務自動化に取り組んでいます。'
+  'アパレル販売からWebエンジニアへ転身したYunosuke Yoshinoの経歴。React、Astro、TypeScriptを用いたWebアプリ開発と、AIアプリ・ワークフロー自動化に取り組んでいます。'
 
 const timelineData = [
   {
@@ -26,37 +27,37 @@ const timelineData = [
   },
   {
     year: '2023 - Present',
-    title: 'Frontend Engineer',
+    title: 'Full-Stack & AI Engineer',
     description:
-      '東京を拠点に、ReactやAstroを活用したモダンなフロントエンド開発に特化。ビジネス要件に基づいたUI/UXの改善提案に加え、ClaudeやCodex、Dify、n8nを組み合わせたAIエージェンティックコーディングで開発と業務改善を推進する。',
+      '東京を拠点に、React・Next.js・Astroを用いたWebアプリ開発から、ClaudeやCodex、Dify、n8n、MCPを組み合わせたAIアプリ開発・ワークフロー自動化まで一貫して手掛ける。',
   },
 ]
 
 const faqData = [
   {
-    question: 'Yunosuke Yoshino の専門分野・強みは何ですか？',
+    question: `${AUTHOR_NAME} の専門分野・強みは何ですか？`,
     answer:
-      'React、Next.js、Astro、TypeScript を用いたモダンフロントエンド開発と、Claude、Codex、Dify、n8n、MCP（Model Context Protocol）を活用した AI エージェント連携・開発フロー自動化を専門としています。',
+      'React、Next.js、Astro、TypeScript を用いたWebアプリケーション開発と、Claude、Codex、Dify、n8n、MCP（Model Context Protocol）を活用した AI アプリ開発・ワークフロー自動化を専門としています。',
   },
   {
     question: 'どのようなWeb案件や開発業務に対応していますか？',
     answer:
-      'WebアプリケーションのUI/UX改善・コンポーネント開発、ECサイト構築・運用、パフォーマンス高速化、ならびにAIエージェントの社内開発プロセス導入・自動化支援に対応しています。',
+      'Webアプリケーションの設計・開発、ECサイト構築・運用、パフォーマンス高速化、ならびにAIアプリ開発やAIエージェント・MCPを用いた業務フロー自動化支援に対応しています。',
   },
 ]
 ---
 
-<Layout title="About｜Yunosuke Yoshino" description={description} canonicalPath="/about" ogType="website">
+<Layout title={`About｜${AUTHOR_NAME}`} description={description} canonicalPath="/about" ogType="website">
   <JsonLdScript data={createProfilePageSchema()} />
   <JsonLdScript data={createFAQSchema(faqData)} />
 
   <section class="mb-[var(--sectiongap)]">
     <h1 class="label-mono mb-5">About</h1>
     <p class="mb-4 text-base text-ink-body leading-relaxed">
-      1995年生まれ、広島出身。アパレル販売の現場からウェブ開発の世界へと転身し、現在は東京を拠点に活動しています。ECサイトを中心としたフロントエンド開発に特化し、データ分析に基づく継続的な改善提案を行っています。
+      1995年生まれ、広島出身。アパレル販売の現場からウェブ開発の世界へと転身し、現在は東京を拠点にフルスタックエンジニアとして活動しています。ECサイトや業務アプリのWeb開発を軸に、データ分析に基づく継続的な改善提案を行っています。
     </p>
     <p class="text-base text-ink-body leading-relaxed">
-      ReactやAstroといったモダンなフレームワークを活用し、保守性と拡張性を重視したコードを書くことを大切にしています。近年はClaudeやCodex、Dify、n8nを組み合わせたAIエージェンティックコーディングを推進し、プロダクト開発と業務改善の両方に取り組んでいます。
+      ReactやAstro、TypeScriptといったモダンな技術スタックで保守性と拡張性を重視したプロダクトづくりを大切にしています。近年はClaudeやCodex、Dify、n8n、MCPを組み合わせたAIアプリ開発とワークフロー自動化を推進し、プロダクト開発と業務改善の両方に取り組んでいます。
     </p>
   </section>
 

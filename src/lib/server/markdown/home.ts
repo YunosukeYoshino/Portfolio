@@ -1,49 +1,47 @@
-export const homeMarkdown = `# Yunosuke Yoshino — Portfolio
+import { AUTHOR_NAME, AUTHOR_TAGLINE, SITE_URL, SITE_WORKS, SOCIAL_LINKS } from '@/lib/siteMetadata'
 
-> Frontend Developer, Tokyo
+const workItemsMarkdown = SITE_WORKS.map((work) => `- ${work.title} (${work.year})`).join('\n')
+
+export const homeMarkdown = `# ${AUTHOR_NAME} — Portfolio
+
+> ${AUTHOR_TAGLINE}
 
 ## About
 
-Frontend Engineer focused on building high-performance, delightful web interfaces with React, Astro, and TypeScript.
+Full-stack engineer focused on building high-performance web applications and AI-powered products with React, Astro, and TypeScript. Previously in apparel retail; now building software in Tokyo.
 
-Driving AI-agentic coding with Claude, Codex, Dify, and n8n — bridging fast product execution with automated workflows.
-
-Born in 1995 in Hiroshima, Japan. Previously in apparel retail; now based in Tokyo, specialising in e-commerce front-end development and continuous UI/UX improvement backed by data analysis.
+Driving AI-agentic coding and workflow automation with Claude, Codex, Dify, n8n, and MCP — bridging fast product execution with automated workflows.
 
 - **Location**: Tokyo, Japan
-- **Specialisation**: Front-end development (e-commerce focus), AI agentic coding
-- **GitHub**: [github.com/YunosukeYoshino](https://github.com/YunosukeYoshino)
-- **LinkedIn**: [linkedin.com/in/yunosukeyoshino](https://www.linkedin.com/in/yunosukeyoshino)
-- **Email**: hello@yunosukeyoshino.com
-- **Contact**: [Contact form](https://yunosukeyoshino.com/contact)
+- **Specialisation**: Full-stack web development, AI apps & automated workflows
+- **GitHub**: ${SOCIAL_LINKS.github}
+- **LinkedIn**: ${SOCIAL_LINKS.linkedin}
+- **Contact**: [Contact form](${SITE_URL}/contact)
 
 ## Work
 
 Things I have worked on, most recent first:
 
-- Building AI Agents & MCP Servers (2026)
-- Building Agent Skill Management App (2025)
-- WebGL & Astro Personal Portfolio Site (2025)
-- Internal Business Application with React & Next.js (2024)
-- Custom E-Commerce Storefront with Shopify (2023)
+${workItemsMarkdown}
 
 ## Skills
 
 - React / Next.js / Astro
 - TypeScript / JavaScript
+- TanStack Start / React Router
 - Tailwind CSS
-- AI agentic coding (Claude, Codex, MCP)
+- AI apps & agentic coding (Claude, Codex, MCP)
 - Workflow automation (Dify, n8n)
 - Cloudflare Workers
 
 ## Articles
 
-Blog articles written by Yunosuke Yoshino are published on this site and fetched from microCMS.
-Browse all articles at [yunosukeyoshino.com/article/page/1](https://yunosukeyoshino.com/article/page/1).
+Blog articles written by ${AUTHOR_NAME} are published on this site and fetched from microCMS.
+Browse all articles at [${SITE_URL.replace('https://', '')}/article/page/1](${SITE_URL}/article/page/1).
 
 ## API & Discovery
 
-- API catalog: [/.well-known/api-catalog](https://yunosukeyoshino.com/.well-known/api-catalog)
-- Agent skills index: [/.well-known/agent-skills/index.json](https://yunosukeyoshino.com/.well-known/agent-skills/index.json)
-- Sitemap: [/sitemap.xml](https://yunosukeyoshino.com/sitemap.xml)
+- API catalog: [/.well-known/api-catalog](${SITE_URL}/.well-known/api-catalog)
+- Agent skills index: [/.well-known/agent-skills/index.json](${SITE_URL}/.well-known/agent-skills/index.json)
+- Sitemap: [/sitemap.xml](${SITE_URL}/sitemap.xml)
 `

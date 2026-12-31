@@ -1,4 +1,6 @@
 ---
+import { AUTHOR_NAME, AUTHOR_TAGLINE } from '@/lib/siteMetadata'
+
 interface Props {
   /** On the index page the site name doubles as the page h1. */
   readonly siteRoot?: boolean
@@ -10,7 +12,7 @@ const Tag = siteRoot ? 'h1' : 'p'
 
 <header class="mb-[var(--sectiongap)]" transition:name="site-header" transition:animate="none">
   <a href="/" class="inline-block">
-    <Tag class="text-base font-semibold tracking-[-0.01em]">Yunosuke Yoshino</Tag>
-    <p class="mt-0.5 text-[15px] text-ink-soft">Frontend Developer, Tokyo</p>
+    <Tag class="text-base font-semibold tracking-[-0.01em]">{AUTHOR_NAME}</Tag>
+    <p class="mt-0.5 text-[15px] text-ink-soft">{AUTHOR_TAGLINE}</p>
   </a>
 </header>

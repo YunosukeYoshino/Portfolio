@@ -1,21 +1,21 @@
 # Yunosuke Yoshino - Portfolio & Profile
 
-> Tokyo-based Frontend Engineer specializing in React, Astro, TypeScript, and AI-agentic workflows (Claude, Codex, Dify, n8n).
+> Full-stack engineer building AI apps & workflows (React, Astro, TypeScript, Claude, Codex, Dify, n8n, MCP).
 
 ## Profile & Background
 - Name: Yunosuke Yoshino
-- Role: Frontend Engineer / AI Workflow Specialist
+- Role: Full-Stack Engineer (AI Apps & Workflows)
 - Location: Tokyo, Japan (Born in Hiroshima, 1995)
-- Main Focus: Building high-performance web applications, UI/UX optimization, and automating dev workflows via AI agents.
+- Main Focus: Building high-performance web applications, AI-powered apps, and automated workflows via AI agents & MCP.
 
 ## Core Technical Skills
-- Frontend: React, Next.js, Astro, TypeScript, JavaScript, HTML5/CSS3, Tailwind CSS
+- Web / Full-Stack: React, Next.js, Astro, TypeScript, JavaScript, Tailwind CSS, Cloudflare Workers
 - AI & Automation: Claude, Codex, Dify, n8n, MCP (Model Context Protocol) Servers, AI Agents
-- Build & Tools: Vite, Bun, Cloudflare Workers, Git/GitHub
+- Build & Tools: Vite, Bun, Git/GitHub
 
 ## Key Pages
 - [About Page](https://yunosukeyoshino.com/about): Career background, expertise, and FAQ.
-- [Articles / Writing](https://yunosukeyoshino.com/article): Technical posts on frontend development and AI workflows.
+- [Articles / Writing](https://yunosukeyoshino.com/article): Technical posts on web development, AI apps, and automated workflows.
 - [GitHub Profile](https://github.com/YunosukeYoshino): Open source projects and repositories.
 
 ## Contact & Links

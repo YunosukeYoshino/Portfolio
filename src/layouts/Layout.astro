@@ -4,7 +4,9 @@ import '../globals.css'
 import Footer from '../components/layout/Footer.astro'
 import Header from '../components/layout/Header.astro'
 import {
+  AUTHOR_NAME,
   DEFAULT_OG_IMAGE_URL,
+  DEFAULT_SITE_DESCRIPTION,
   GA_TRACKING_ID,
   GOOGLE_SITE_VERIFICATION,
   toCanonicalUrl,
@@ -21,13 +23,10 @@ interface Props {
   readonly canonicalPath?: string
 }
 
-const DEFAULT_DESCRIPTION =
-  'Personal portfolio and blog of Yunosuke Yoshino. Frontend engineer focused on high-performance web applications, React, Astro, and AI agents.'
-
 const {
   siteRoot = false,
-  title = 'Yunosuke Yoshino',
-  description = DEFAULT_DESCRIPTION,
+  title = AUTHOR_NAME,
+  description = DEFAULT_SITE_DESCRIPTION,
   robots,
   ogType = 'website',
   image,
@@ -35,7 +34,7 @@ const {
 } = Astro.props
 
 const canonicalUrl = canonicalPath ? toCanonicalUrl(canonicalPath) : undefined
-const pageDescription = description || DEFAULT_DESCRIPTION
+const pageDescription = description || DEFAULT_SITE_DESCRIPTION
 const ogImage = image ?? DEFAULT_OG_IMAGE_URL
 ---
 

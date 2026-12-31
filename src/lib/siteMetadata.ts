@@ -1,10 +1,45 @@
 export const SITE_URL = 'https://yunosukeyoshino.com'
-export const SITE_NAME = 'Yunosuke Yoshino Portfolio'
+export const AUTHOR_NAME = 'Yunosuke Yoshino'
+export const AUTHOR_TAGLINE = 'Full-stack engineer building AI apps & workflows'
+export const AUTHOR_JOB_TITLE = 'フルスタックエンジニア'
+export const SITE_NAME = `${AUTHOR_NAME} Portfolio`
 export const DEFAULT_SITE_DESCRIPTION =
-  'フロントエンドエンジニア Yunosuke Yoshinoのポートフォリオサイト。React, Astro, TypeScriptを軸にしたWeb開発に加え、ClaudeやCodex、Dify、n8nを組み合わせたAIエージェンティックコーディングで開発と業務改善を推進しています。'
+  'フルスタックエンジニア Yunosuke Yoshinoのポートフォリオサイト。React、Astro、TypeScriptを用いたWebアプリ開発に加え、Claude、Codex、Dify、n8n、MCPを活用したAIアプリ開発・ワークフロー自動化に取り組んでいます。'
+export const WRITING_DESCRIPTION =
+  'Web開発、AIアプリ、ワークフロー自動化についての技術記事をまとめています。'
 export const DEFAULT_OG_IMAGE_URL = `${SITE_URL}/assets/og-image.png`
 export const GA_TRACKING_ID = 'G-7C1W0FTJR6'
 export const GOOGLE_SITE_VERIFICATION = 'eP52H3GTHVunNESnXhZ0XTxke4SSzgyVgyCbOQFCFcc'
+
+export const SOCIAL_LINKS = {
+  github: 'https://github.com/YunosukeYoshino',
+  linkedin: 'https://www.linkedin.com/in/yunosukeyoshino',
+  twitter: 'https://twitter.com/YunosukeYoshino',
+  email: 'hello@yunosukeyoshino.com',
+} as const
+
+export const SITE_WORKS = [
+  {
+    title: 'Building AI Agents & MCP Servers',
+    year: '2026',
+  },
+  {
+    title: 'Building Agent Skill Management App',
+    year: '2025',
+  },
+  {
+    title: 'WebGL & Astro Personal Portfolio Site',
+    year: '2025',
+  },
+  {
+    title: 'Internal Business Application with React & Next.js',
+    year: '2024',
+  },
+  {
+    title: 'Custom E-Commerce Storefront with Shopify',
+    year: '2023',
+  },
+] as const
 
 export function toCanonicalUrl(path: string): string {
   const normalizedPath = path.startsWith('/') ? path : `/${path}`

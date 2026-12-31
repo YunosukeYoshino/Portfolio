@@ -3,34 +3,11 @@ import { getCollection } from 'astro:content'
 import JsonLdScript from '@/components/seo/JsonLdScript.astro'
 import { createWebsiteSchema } from '@/components/seo/JsonLd'
 import Layout from '../layouts/Layout.astro'
+import { SITE_WORKS, SOCIAL_LINKS } from '@/lib/siteMetadata'
 import { formatDateEditorial } from '@/lib/utils'
 
 // Accept: text/markdown 配信（middleware）を有効にするため SSR 化。
 export const prerender = false
-
-// 年代順の主な実績・取り組み
-const works = [
-  {
-    title: 'Building AI Agents & MCP Servers',
-    year: '2026',
-  },
-  {
-    title: 'Building Agent Skill Management App',
-    year: '2025',
-  },
-  {
-    title: 'WebGL & Astro Personal Portfolio Site',
-    year: '2025',
-  },
-  {
-    title: 'Internal Business Application with React & Next.js',
-    year: '2024',
-  },
-  {
-    title: 'Custom E-Commerce Storefront with Shopify',
-    year: '2023',
-  },
-] as const
 
 // Writing セクション用：最新記事を publishedAt 降順で上位3件
 const articleEntries = await getCollection('articles')
@@ -46,23 +23,23 @@ const recentArticles = articleEntries
   <JsonLdScript data={createWebsiteSchema()} />
   <section class="mb-10 text-base text-ink-body leading-relaxed">
     <p class="mb-4">
-      Frontend Engineer focused on building high-performance, delightful web interfaces with React, Astro, and TypeScript.
+      Full-stack engineer focused on building high-performance web applications and AI-powered products with React, Astro, and TypeScript.
     </p>
     <p class="mb-5">
-      Driving AI-agentic coding with Claude, Codex, Dify, and n8n — bridging fast product execution with automated workflows.
+      Driving AI-agentic coding and workflow automation with Claude, Codex, Dify, n8n, and MCP — bridging fast product execution with automated workflows.
     </p>
     <div class="flex items-center gap-3 meta-mono text-xs text-ink-label">
-      <a class="lnk" href="https://github.com/YunosukeYoshino" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="lnk" href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer">GitHub</a>
       <span aria-hidden="true" class="opacity-40">•</span>
-      <a class="lnk" href="https://www.linkedin.com/in/yunosukeyoshino" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a class="lnk" href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <span aria-hidden="true" class="opacity-40">•</span>
-      <a class="lnk" href="mailto:hello@yunosukeyoshino.com">Email</a>
+      <a class="lnk" href={`mailto:${SOCIAL_LINKS.email}`}>Email</a>
     </div>
   </section>
 
   <section class="mb-[var(--sectiongap)]">
     <div class="flex flex-col project-list">
-      {works.map((work) => (
+      {SITE_WORKS.map((work) => (
         <div class="project-item group block w-full py-2 transition-[opacity,filter] duration-300">
           <div class="flex items-center gap-3 not-italic">
             <span class="text-base font-serif italic text-ink-body group-hover:text-ink transition-colors duration-150">

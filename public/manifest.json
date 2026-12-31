@@ -1,7 +1,7 @@
 {
   "name": "Yunosuke Yoshino ポートフォリオ",
   "short_name": "Yunosuke Portfolio",
-  "description": "Yunosuke Yoshinoのポートフォリオサイト。フロントエンド開発、UI/UXデザイン、モダンなWeb技術に関する技術記事とプロジェクトを紹介しています。",
+  "description": "Yunosuke Yoshinoのポートフォリオサイト。Web開発、AIアプリ、ワークフロー自動化に関する技術記事とプロジェクトを紹介しています。",
   "start_url": "/",
   "display": "standalone",
   "orientation": "any",

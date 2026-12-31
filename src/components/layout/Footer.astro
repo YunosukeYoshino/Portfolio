@@ -1,9 +1,11 @@
 ---
+import { AUTHOR_NAME, SOCIAL_LINKS } from '@/lib/siteMetadata'
+
 const currentYear = new Date().getFullYear()
 
 const elsewhereLinks = [
-  { label: 'GitHub', href: 'https://github.com/YunosukeYoshino' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yunosukeyoshino' },
+  { label: 'GitHub', href: SOCIAL_LINKS.github },
+  { label: 'LinkedIn', href: SOCIAL_LINKS.linkedin },
 ] as const
 ---
 
@@ -11,7 +13,7 @@ const elsewhereLinks = [
   <h2 class="label-mono mb-5">Elsewhere</h2>
   <div class="mb-10 flex flex-wrap gap-x-[22px] gap-y-3">
     {/* TODO: HydratedEmailLink island に戻す（spam 対策の遅延ハイドレーション） */}
-    <a class="lnk" href="mailto:hello@yunosukeyoshino.com">Email</a>
+    <a class="lnk" href={`mailto:${SOCIAL_LINKS.email}`}>Email</a>
     {elsewhereLinks.map((link) => (
       <a class="lnk" href={link.href} target="_blank" rel="noopener noreferrer">
         {link.label}
@@ -28,5 +30,5 @@ const elsewhereLinks = [
     <a class="lnk" href="/privacy-policy">Privacy</a>
   </nav>
 
-  <p class="meta-mono text-ink-faint">© {currentYear} Yunosuke Yoshino</p>
+  <p class="meta-mono text-ink-faint">© {currentYear} {AUTHOR_NAME}</p>
 </footer>
