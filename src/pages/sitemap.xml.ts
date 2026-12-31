@@ -3,17 +3,26 @@ import type { APIRoute } from 'astro'
 import { useCases } from '@/infrastructure/di'
 import { SITE_URL } from '@/lib/siteMetadata'
 
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;')
+}
+
 // ビルド時に静的生成（全記事 slug を取得して網羅）。
 export const GET: APIRoute = async () => {
   const ids = await useCases.getAllBlogIds.execute()
   const buildDate = new Date().toISOString().split('T')[0]
 
+  // /privacy-policy は robots="noindex, follow" のためサイトマップに含めない。
   const routeConfigs: Record<string, { changefreq: string; priority: string }> = {
     '/': { changefreq: 'daily', priority: '1.0' },
     '/article/page/1/': { changefreq: 'weekly', priority: '0.8' },
     '/about/': { changefreq: 'monthly', priority: '0.8' },
     '/contact/': { changefreq: 'monthly', priority: '0.5' },
-    '/privacy-policy/': { changefreq: 'monthly', priority: '0.3' },
   }
 
   const staticRoutes = Object.entries(routeConfigs).map(([path, config]) => ({
@@ -24,7 +33,7 @@ export const GET: APIRoute = async () => {
   }))
 
   const dynamicRoutes = ids.map((id) => ({
-    path: `/article/${id}/`,
+    path: `/article/${encodeURIComponent(id)}/`,
     lastmod: buildDate,
     changefreq: 'weekly',
     priority: '0.8',
@@ -37,7 +46,7 @@ export const GET: APIRoute = async () => {
 ${allRoutes
   .map(
     (route) => `  <url>
-    <loc>${SITE_URL}${route.path}</loc>
+    <loc>${escapeXml(`${SITE_URL}${route.path}`)}</loc>
     <lastmod>${route.lastmod}</lastmod>
     <changefreq>${route.changefreq}</changefreq>
     <priority>${route.priority}</priority>

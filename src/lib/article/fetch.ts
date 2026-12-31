@@ -29,6 +29,7 @@ export async function fetchAllArticles(): Promise<Blog[]> {
     })
     all.push(...response.contents)
     totalCount = response.totalCount
+    if (response.contents.length === 0) break
     offset += response.limit || PAGE_LIMIT
   }
 

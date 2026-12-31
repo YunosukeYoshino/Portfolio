@@ -47,7 +47,7 @@ export class MicroCMSBlogRepository implements BlogRepository {
     }
 
     try {
-      return await this.client.request<Blog>(`blogs/${id}`, queries)
+      return await this.client.request<Blog>(`blogs/${encodeURIComponent(id)}`, queries)
     } catch (error) {
       this.logError('Error fetching blog detail:', error)
 
@@ -66,9 +66,22 @@ export class MicroCMSBlogRepository implements BlogRepository {
       return mockBlogIds
     }
 
+    const PAGE_LIMIT = 100
     try {
-      const response = await this.findAll({ fields: 'id', limit: 1000 })
-      return response.contents.map((blog) => blog.id)
+      const ids: string[] = []
+      let offset = 0
+      let totalCount = Number.POSITIVE_INFINITY
+
+      while (offset < totalCount) {
+        // eslint-disable-next-line no-await-in-loop -- paginated fetch depends on prior total
+        const response = await this.findAll({ fields: 'id', limit: PAGE_LIMIT, offset })
+        ids.push(...response.contents.map((blog) => blog.id))
+        totalCount = response.totalCount
+        if (response.contents.length === 0) break
+        offset += response.limit || PAGE_LIMIT
+      }
+
+      return ids
     } catch (error) {
       this.logError('Error fetching blog IDs:', error)
 
@@ -77,7 +90,7 @@ export class MicroCMSBlogRepository implements BlogRepository {
         return mockBlogIds
       }
 
-      return []
+      throw new Error('Failed to fetch blog IDs', { cause: error })
     }
   }
 

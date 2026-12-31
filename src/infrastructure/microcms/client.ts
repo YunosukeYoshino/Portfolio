@@ -14,6 +14,13 @@ export interface MicroCMSConfig {
   readonly hasPlaceholderCredentials: boolean
 }
 
+export interface MicroCMSClientOptions {
+  readonly serviceDomain?: string
+  readonly apiKey?: string
+  readonly isDevelopment?: boolean
+  readonly isProduction?: boolean
+}
+
 /**
  * microCMS APIクライアント
  * API設定とHTTPリクエストをカプセル化
@@ -21,16 +28,18 @@ export interface MicroCMSConfig {
 export class MicroCMSClient {
   private config: MicroCMSConfig | null = null
 
+  constructor(private readonly options?: MicroCMSClientOptions) {}
+
   /**
    * API設定を遅延取得（サーバーサイド環境変数用）
    */
   private getConfig(): MicroCMSConfig {
     if (this.config) return this.config
 
-    const serviceDomain = process.env.MICROCMS_SERVICE_DOMAIN
-    const apiKey = process.env.MICROCMS_API_KEY
-    const isDevelopment = import.meta.env.DEV
-    const isProduction = import.meta.env.PROD
+    const serviceDomain = this.options?.serviceDomain ?? process.env.MICROCMS_SERVICE_DOMAIN
+    const apiKey = this.options?.apiKey ?? process.env.MICROCMS_API_KEY
+    const isDevelopment = this.options?.isDevelopment ?? import.meta.env.DEV
+    const isProduction = this.options?.isProduction ?? import.meta.env.PROD
     const hasPlaceholderCredentials =
       serviceDomain === 'placeholder-domain' || apiKey === 'placeholder-api-key'
 
@@ -48,10 +57,12 @@ export class MicroCMSClient {
 
   /**
    * モックデータを使用すべきか判定
+   * 本番ビルド／本番実行ではプレースホルダーでもモックへフォールバックせず
+   * request() 側で明示的に失敗させる。
    */
   shouldUseMock(): boolean {
     const config = this.getConfig()
-    return config.hasPlaceholderCredentials
+    return !config.isProduction && config.hasPlaceholderCredentials
   }
 
   /**
