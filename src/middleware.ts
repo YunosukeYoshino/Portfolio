@@ -8,6 +8,40 @@ const LINK_HEADER = [
   '</sitemap.xml>; rel="describedby"; type="application/xml"',
 ].join(', ')
 
+// public/_headers は Cloudflare Static Assets にしか効かないため、
+// Worker が直接応答する SSR / API / Markdown ルートにも同等のセキュリティヘッダを付与する。
+const SECURITY_HEADERS: ReadonlyArray<readonly [string, string]> = [
+  ['X-Frame-Options', 'DENY'],
+  ['X-Content-Type-Options', 'nosniff'],
+  ['Referrer-Policy', 'strict-origin-when-cross-origin'],
+  ['Permissions-Policy', 'camera=(), microphone=(), geolocation=()'],
+  ['Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload'],
+]
+
+// microCMS コンテンツ ID の許可文字集合。予約パス "page" (/article/page/[page]) も除外する。
+const ARTICLE_SLUG_PATTERN = /^[a-zA-Z0-9_-]+$/
+
+function applySecurityHeaders(headers: Headers): void {
+  for (const [name, value] of SECURITY_HEADERS) {
+    if (!headers.has(name)) {
+      headers.set(name, value)
+    }
+  }
+}
+
+function parseArticleSlug(rawSegment: string): string | null {
+  let decoded: string
+  try {
+    decoded = decodeURIComponent(rawSegment)
+  } catch {
+    return null
+  }
+  if (decoded === 'page' || !ARTICLE_SLUG_PATTERN.test(decoded)) {
+    return null
+  }
+  return decoded
+}
+
 function wantsMarkdown(request: Request): boolean {
   const accept = request.headers.get('accept') ?? ''
   return /(^|,\s*)text\/markdown(\s*;|\s*,|\s*$)/.test(accept)
@@ -48,7 +82,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
 
   if (request.method === 'GET' && wantsMarkdown(request)) {
     if (url.pathname === '/') {
-      return new Response(homeMarkdown, {
+      const response = new Response(homeMarkdown, {
         headers: {
           'Content-Type': 'text/markdown; charset=utf-8',
           'Cache-Control': 'public, max-age=0, must-revalidate',
@@ -57,25 +91,33 @@ export const onRequest = defineMiddleware(async (context, next) => {
           'x-markdown-tokens': approxTokens(homeMarkdown),
         },
       })
+      applySecurityHeaders(response.headers)
+      return response
     }
 
     const articleMatch = url.pathname.match(/^\/article\/([^/]+)\/?$/)
     if (articleMatch) {
-      const md = await getArticleMarkdown(articleMatch[1])
+      const slug = parseArticleSlug(articleMatch[1])
+      const md = slug ? await getArticleMarkdown(slug) : null
       if (md) {
-        return new Response(md, {
+        const response = new Response(md, {
           headers: {
             'Content-Type': 'text/markdown; charset=utf-8',
             'Cache-Control': 'public, max-age=0, must-revalidate',
             Vary: 'Accept',
+            Link: LINK_HEADER,
             'x-markdown-tokens': approxTokens(md),
           },
         })
+        applySecurityHeaders(response.headers)
+        return response
       }
     }
   }
 
   const response = await next()
+
+  applySecurityHeaders(response.headers)
 
   const contentType = response.headers.get('content-type') ?? ''
   if (contentType.includes('text/html')) {
