@@ -6,7 +6,7 @@ import JsonLdScript from '@/components/seo/JsonLdScript.astro'
 import { createArticleSchema, createBreadcrumbSchema } from '@/components/seo/JsonLd'
 import Layout from '@/layouts/Layout.astro'
 import { renderArticleContent } from '@/lib/article/render'
-import { getSeoDescription, getSeoMetadata, getSeoTitle } from '@/lib/seoMetadata'
+import { getSeoDescription, getSeoTitle } from '@/lib/seoMetadata'
 import { toCanonicalUrl } from '@/lib/siteMetadata'
 import { formatDate } from '@/lib/utils'
 
@@ -25,10 +25,12 @@ if (!entry) {
 
 const article = entry.data
 const renderedContent = await renderArticleContent(article.content)
-const seo = getSeoMetadata(slug)
 const seoTitle = getSeoTitle(slug, article.title)
 const description = getSeoDescription(slug, article.content)
-const articleSchema = createArticleSchema({ ...article, id: slug }, seo ?? undefined)
+const articleSchema = createArticleSchema(
+  { ...article, id: slug },
+  { seoTitle, seoDescription: description }
+)
 const breadcrumbSchema = createBreadcrumbSchema([
   { name: 'ホーム', url: toCanonicalUrl('/') },
   { name: '記事一覧', url: toCanonicalUrl('/article/page/1') },

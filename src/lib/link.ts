@@ -13,17 +13,3 @@ export function isExternalUrl(url: string): boolean {
     return false
   }
 }
-
-/**
- * Get link attributes for external URLs (opens in new tab with security attrs)
- */
-export function getExternalLinkProps(url: string) {
-  if (!isExternalUrl(url)) {
-    return {}
-  }
-
-  return {
-    target: '_blank' as const,
-    rel: 'noopener noreferrer',
-  }
-}

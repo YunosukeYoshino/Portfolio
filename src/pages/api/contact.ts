@@ -14,7 +14,7 @@ const PREVIEW_WORKER_ORIGIN_PATTERN =
   /^https:\/\/yunosuke-portfolio-preview\.[a-z0-9-]+\.workers\.dev$/
 // astro dev (デフォルト 4321 番) は本番ビルドでは絶対に許可しない。
 const DEV_ALLOWED_ORIGINS = ['http://localhost:4321']
-export const ALLOWED_ORIGINS = new Set(
+const ALLOWED_ORIGINS = new Set(
   import.meta.env.DEV ? [...PROD_ALLOWED_ORIGINS, ...DEV_ALLOWED_ORIGINS] : PROD_ALLOWED_ORIGINS
 )
 

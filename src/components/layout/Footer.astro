@@ -1,7 +1,8 @@
 ---
 import { AUTHOR_NAME, SOCIAL_LINKS } from '@/lib/siteMetadata'
+import { getCurrentYear } from '@/lib/utils'
 
-const currentYear = new Date().getFullYear()
+const currentYear = getCurrentYear()
 
 const elsewhereLinks = [
   { label: 'GitHub', href: SOCIAL_LINKS.github },

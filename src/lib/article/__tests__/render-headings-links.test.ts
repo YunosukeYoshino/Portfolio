@@ -38,6 +38,13 @@ describe('renderArticleContent headings and external links', () => {
     expect(html.match(/\btarget=/g)).toHaveLength(1)
   })
 
+  it('handles single-quoted href on external links', async () => {
+    const html = await renderArticleContent("<p><a href='https://example.com'>Single</a></p>")
+
+    expect(html).toContain('target="_blank"')
+    expect(html).toContain('rel="noopener noreferrer"')
+  })
+
   it('leaves internal links untouched', async () => {
     const html = await renderArticleContent('<p><a href="/about">About</a></p>')
 

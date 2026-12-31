@@ -83,8 +83,8 @@ function addTldrCallout(html: string): string {
 /** 外部リンクに target="_blank" と rel="noopener noreferrer" を付与する（既存指定とマージ）。 */
 function addExternalLinkAttrs(html: string): string {
   return html.replace(/<a\s+([^>]*?)>/g, (match, attrs: string) => {
-    const hrefMatch = attrs.match(/href="([^"]*)"/)
-    if (!hrefMatch || !isExternalUrl(hrefMatch[1])) return match
+    const hrefMatch = attrs.match(/\bhref=(["'])([^"']*)\1/i)
+    if (!hrefMatch || !isExternalUrl(hrefMatch[2])) return match
 
     let nextAttrs = attrs
     if (!/\btarget\s*=/i.test(nextAttrs)) {

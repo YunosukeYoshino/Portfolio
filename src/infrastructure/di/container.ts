@@ -23,19 +23,3 @@ export const useCases = {
   getBlogDetail: new GetBlogDetailUseCase(blogRepository),
   getAllBlogIds: new GetAllBlogIdsUseCase(blogRepository),
 } as const
-
-/**
- * Repository インスタンス（テスト用に公開）
- */
-export const repositories = {
-  blog: blogRepository,
-} as const
-
-/**
- * テスト用: カスタムリポジトリでUseCaseを生成
- */
-export const createUseCases = (customBlogRepository: BlogRepository) => ({
-  getBlogs: new GetBlogsUseCase(customBlogRepository),
-  getBlogDetail: new GetBlogDetailUseCase(customBlogRepository),
-  getAllBlogIds: new GetAllBlogIdsUseCase(customBlogRepository),
-})
