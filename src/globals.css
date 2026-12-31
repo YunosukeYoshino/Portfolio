@@ -164,8 +164,10 @@
    specificity: an unlayered rule beats any layered one regardless of
    selector weight or declaration order). */
 :root {
-  --vt-duration-exit: 500ms;
-  --vt-duration-enter: 700ms;
+  --vt-duration-exit: 300ms;
+  --vt-duration-enter: 450ms;
+  --vt-rise-exit: -8px;
+  --vt-rise-enter: 16px;
 }
 
 /* Astro restores history scroll with scrollTo(x, y), which inherits smooth scrolling. */
@@ -177,11 +179,13 @@ html[data-astro-transition] {
   from {
     filter: blur(0);
     opacity: 1;
+    transform: translateY(0);
   }
 
   to {
     filter: blur(4px);
     opacity: 0;
+    transform: translateY(var(--vt-rise-exit));
   }
 }
 
@@ -189,11 +193,13 @@ html[data-astro-transition] {
   from {
     filter: blur(4px);
     opacity: 0;
+    transform: translateY(var(--vt-rise-enter));
   }
 
   to {
     filter: blur(0);
     opacity: 1;
+    transform: translateY(0);
   }
 }
 

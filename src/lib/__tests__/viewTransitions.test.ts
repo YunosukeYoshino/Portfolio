@@ -43,11 +43,12 @@ describe('view transition CSS regressions', () => {
     expect(viewTransitionCss()).not.toMatch(/\breverse\b/)
   })
 
-  it('dissolves the page in place without moving it', () => {
+  it('lifts the page gently upwards and never slides it sideways', () => {
     const css = viewTransitionCss()
 
-    expect(css).toContain('@keyframes vt-page-enter')
-    expect(css).not.toMatch(/translate|--vt-slide/)
+    expect(css).toContain('translateY(var(--vt-rise-exit))')
+    expect(css).toContain('translateY(var(--vt-rise-enter))')
+    expect(css).not.toMatch(/translateX/)
   })
 
   it('declares no view-transition keyframes that nothing uses', () => {
