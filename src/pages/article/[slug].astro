@@ -74,13 +74,13 @@ const eyecatchSrc = article.eyecatch
         {/* モバイル用パンくずナビ */}
         <nav
           aria-label="パンくずリスト"
-          class="meta-mono mb-8 flex min-[1280px]:hidden flex-wrap items-center gap-2 text-xs text-ink-faint"
+          class="meta-mono mb-8 flex min-[1280px]:hidden items-center gap-2 text-xs text-ink-faint"
         >
-          <a class="transition-colors hover:text-ink" href="/">Home</a>
-          <span aria-hidden="true" class="opacity-40">/</span>
-          <a class="transition-colors hover:text-ink" href="/article/page/1">Writing</a>
-          <span aria-hidden="true" class="opacity-40">/</span>
-          <span class="text-ink truncate max-w-[180px]">{article.title}</span>
+          <a class="shrink-0 transition-colors hover:text-ink" href="/">Home</a>
+          <span aria-hidden="true" class="shrink-0 opacity-40">/</span>
+          <a class="shrink-0 transition-colors hover:text-ink" href="/article/page/1">Writing</a>
+          <span aria-hidden="true" class="shrink-0 opacity-40">/</span>
+          <span class="min-w-0 flex-1 truncate text-ink">{article.title}</span>
         </nav>
 
         <header class="mb-12 text-left">
