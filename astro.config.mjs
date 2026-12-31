@@ -30,5 +30,11 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    optimizeDeps: {
+      exclude: ['@resvg/resvg-js'],
+    },
+    ssr: {
+      external: ['@resvg/resvg-js'],
+    },
   },
 })

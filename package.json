@@ -29,6 +29,7 @@
     "seo:optimize": "bun run scripts/seo-optimize.ts",
     "seo:optimize:force": "bun run scripts/seo-optimize.ts --force",
     "seo:optimize:dry": "bun run scripts/seo-optimize.ts --dry-run",
+    "og:default": "bun run scripts/generate-default-og.ts",
     "verify:deployment": "bun run scripts/verify-deployment-assets.ts",
     "lighthouse": "bun run build && lhci autorun",
     "prepare": "vp config"
@@ -50,12 +51,15 @@
   },
   "devDependencies": {
     "@lhci/cli": "^0.15.1",
+    "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/vite": "^4.3.3",
     "@types/bun": "^1.3.14",
     "@types/node": "^26.1.1",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
+    "budoux": "^0.11.0",
     "cf": "1.0.0-beta.5",
+    "satori": "^0.67.1",
     "tailwindcss": "^4.3.3",
     "vite": "npm:@voidzero-dev/vite-plus-core@1.0.0",
     "vite-plus": "1.0.0",

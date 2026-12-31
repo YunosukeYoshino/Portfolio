@@ -47,3 +47,7 @@ export function toCanonicalUrl(path: string): string {
   const pathname = normalizedPath.endsWith('/') ? normalizedPath : `${normalizedPath}/`
   return `${SITE_URL}${pathname}`
 }
+
+export function toArticleOgImageUrl(slug: string): string {
+  return `${SITE_URL}/og/${encodeURIComponent(slug)}.png`
+}
