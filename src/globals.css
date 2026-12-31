@@ -283,8 +283,13 @@ html:active-view-transition-type(nav-back)::view-transition-new(page-shell) {
     align-items: baseline;
     border-top: 1px solid var(--color-rule);
   }
+}
 
-  /* Long-form article body */
+/* Custom Utilities */
+@layer utilities {
+  /* Long-form article body — kept in @layer utilities because Tailwind CSS v4's
+     @plugin "@tailwindcss/typography" emits .prose rules into @layer utilities,
+     which would otherwise override anything in @layer components. */
   .prose {
     --tw-prose-body: var(--color-ink-body);
     --tw-prose-headings: var(--color-ink);
@@ -377,10 +382,6 @@ html:active-view-transition-type(nav-back)::view-transition-new(page-shell) {
     border-left: 2px solid var(--color-rule-strong);
     color: var(--color-ink-soft);
   }
-}
-
-/* Custom Utilities */
-@layer utilities {
   .text-balance {
     text-wrap: balance;
   }
