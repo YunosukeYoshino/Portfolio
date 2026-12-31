@@ -6,7 +6,7 @@ import JsonLdScript from '@/components/seo/JsonLdScript.astro'
 import { createArticleSchema, createBreadcrumbSchema } from '@/components/seo/JsonLd'
 import Layout from '@/layouts/Layout.astro'
 import { renderArticleContent } from '@/lib/article/render'
-import { getSeoMetadata } from '@/lib/seoMetadata'
+import { getSeoDescription, getSeoMetadata, getSeoTitle } from '@/lib/seoMetadata'
 import { toCanonicalUrl } from '@/lib/siteMetadata'
 import { formatDate } from '@/lib/utils'
 
@@ -25,8 +25,9 @@ if (!entry) {
 
 const article = entry.data
 const renderedContent = await renderArticleContent(article.content)
-const description = article.content.replace(/<[^>]+>/g, '').slice(0, 120)
 const seo = getSeoMetadata(slug)
+const seoTitle = getSeoTitle(slug, article.title)
+const description = getSeoDescription(slug, article.content)
 const articleSchema = createArticleSchema({ ...article, id: slug }, seo ?? undefined)
 const breadcrumbSchema = createBreadcrumbSchema([
   { name: 'ホーム', url: toCanonicalUrl('/') },
@@ -40,11 +41,18 @@ const sortedArticles = allArticles.toSorted(
 )
 const currentIndex = sortedArticles.findIndex((item) => item.id === slug)
 const nextArticle = currentIndex > 0 ? sortedArticles[currentIndex - 1] : null
-const prevArticle = currentIndex < sortedArticles.length - 1 ? sortedArticles[currentIndex + 1] : null
+const prevArticle =
+  currentIndex >= 0 && currentIndex < sortedArticles.length - 1
+    ? sortedArticles[currentIndex + 1]
+    : null
+
+const eyecatchSrc = article.eyecatch
+  ? `${article.eyecatch.url}${article.eyecatch.url.includes('?') ? '&' : '?'}w=1200&fm=webp`
+  : null
 ---
 
 <Layout
-  title={`${article.title} | Yunosuke Yoshino`}
+  title={`${seoTitle} | Yunosuke Yoshino`}
   description={description}
   canonicalPath={`/article/${slug}`}
   ogType="article"
@@ -61,7 +69,7 @@ const prevArticle = currentIndex < sortedArticles.length - 1 ? sortedArticles[cu
     <div aria-hidden="true" class="paper-grid-background"></div>
 
     {/* メイン記事コンテナ (Sue Park 風のペーパーカードレイアウト) */}
-    <main class="relative z-10 w-full pt-6 sm:pt-10 md:pt-14 pb-20">
+    <article class="relative z-10 w-full pt-6 sm:pt-10 md:pt-14 pb-20">
       <div class="px-6 min-[1280px]:px-0 max-w-[720px] mx-auto">
         {/* モバイル用パンくずナビ */}
         <nav
@@ -85,9 +93,9 @@ const prevArticle = currentIndex < sortedArticles.length - 1 ? sortedArticles[cu
           </h1>
 
           {
-            article.eyecatch && (
+            article.eyecatch && eyecatchSrc && (
               <img
-                src={`${article.eyecatch.url}?w=1200&fm=webp`}
+                src={eyecatchSrc}
                 alt={article.eyecatch.alt || article.title}
                 width={1200}
                 height={675}
@@ -174,6 +182,6 @@ const prevArticle = currentIndex < sortedArticles.length - 1 ? sortedArticles[cu
 
         <ArticleCta />
       </div>
-    </main>
+    </article>
   </div>
 </Layout>

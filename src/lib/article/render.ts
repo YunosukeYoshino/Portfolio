@@ -29,6 +29,8 @@ function applyClientPostProcessing(html: string): string {
 
 /** <h2> 見出しに Sue Park 風のドットディバイダーとサブテキスト(年代など)を付与する。 */
 function transformArticleHeadings(html: string): string {
+  const usedIds = new Map<string, number>()
+
   return html.replace(
     /<h2((?:\s[^>]*)?)>([\s\S]*?)<\/h2>/gi,
     (_match, _attrs: string, body: string) => {
@@ -42,13 +44,22 @@ function transformArticleHeadings(html: string): string {
         meta = parts.slice(1).join('|').trim()
       }
 
-      const idAttr = title
+      const baseId = title
         .replace(/<[^>]+>/g, '')
+        .trim()
         .toLowerCase()
-        .replace(/[^\w\s-]/g, '')
+        .replace(/[^\p{L}\p{N}\s_-]/gu, '')
         .replace(/\s+/g, '-')
 
-      return `<h2 id="${idAttr}" class="flex items-center gap-3 mt-14 mb-6 group">
+      let idAttr = ''
+      if (baseId) {
+        const count = (usedIds.get(baseId) ?? 0) + 1
+        usedIds.set(baseId, count)
+        const uniqueId = count === 1 ? baseId : `${baseId}-${count}`
+        idAttr = ` id="${uniqueId}"`
+      }
+
+      return `<h2${idAttr} class="flex items-center gap-3 mt-14 mb-6 group">
       <span class="font-serif text-xl sm:text-2xl text-ink font-normal tracking-tight">${title}</span>
       <span class="flex-1 h-[2px] heading-divider-line opacity-40"></span>
       ${meta ? `<span class="font-mono text-xs text-ink-label whitespace-nowrap">${meta}</span>` : ''}
@@ -69,12 +80,28 @@ function addTldrCallout(html: string): string {
   })
 }
 
-/** 外部リンクに target="_blank" rel="noopener noreferrer" を付与する（既存指定は尊重）。 */
+/** 外部リンクに target="_blank" と rel="noopener noreferrer" を付与する（既存指定とマージ）。 */
 function addExternalLinkAttrs(html: string): string {
   return html.replace(/<a\s+([^>]*?)>/g, (match, attrs: string) => {
     const hrefMatch = attrs.match(/href="([^"]*)"/)
     if (!hrefMatch || !isExternalUrl(hrefMatch[1])) return match
-    if (/target=/.test(attrs)) return match
-    return `<a ${attrs} target="_blank" rel="noopener noreferrer">`
+
+    let nextAttrs = attrs
+    if (!/\btarget\s*=/i.test(nextAttrs)) {
+      nextAttrs = `${nextAttrs} target="_blank"`
+    }
+
+    const relMatch = nextAttrs.match(/\brel=(["'])([^"']*)\1/i)
+    if (relMatch) {
+      const tokens = relMatch[2].split(/\s+/).filter(Boolean)
+      const lowerTokens = new Set(tokens.map((t) => t.toLowerCase()))
+      if (!lowerTokens.has('noopener')) tokens.push('noopener')
+      if (!lowerTokens.has('noreferrer')) tokens.push('noreferrer')
+      nextAttrs = nextAttrs.replace(/\brel=(["'])([^"']*)\1/i, `rel="${tokens.join(' ')}"`)
+    } else {
+      nextAttrs = `${nextAttrs} rel="noopener noreferrer"`
+    }
+
+    return `<a ${nextAttrs}>`
   })
 }
