@@ -1,0 +1,50 @@
+---
+import { type ContributionLevel, loadContributions } from '@/lib/server/github/contributions'
+
+const CELL = 10
+const STEP = 13
+const ROWS = 7
+
+const LEVEL_OPACITY: Record<ContributionLevel, number> = {
+  NONE: 0.07,
+  FIRST_QUARTILE: 0.25,
+  SECOND_QUARTILE: 0.45,
+  THIRD_QUARTILE: 0.68,
+  FOURTH_QUARTILE: 0.92,
+}
+
+const contributions = await loadContributions(process.env.GH_CONTRIBUTIONS_TOKEN)
+---
+
+{
+  contributions.kind === 'available' ? (
+    <figure>
+      <svg
+        class="block h-auto w-full fill-ink"
+        viewBox={`0 0 ${contributions.calendar.weeks.length * STEP - (STEP - CELL)} ${ROWS * STEP - (STEP - CELL)}`}
+        role="img"
+        aria-label={`過去1年間の GitHub コントリビューション: ${contributions.calendar.totalContributions}件`}
+      >
+        {contributions.calendar.weeks.map((week, column) =>
+          week.contributionDays.map((day) => (
+            <rect
+              x={column * STEP}
+              y={day.weekday * STEP}
+              width={CELL}
+              height={CELL}
+              rx="2"
+              fill-opacity={LEVEL_OPACITY[day.contributionLevel]}
+            >
+              <title>{`${day.date}: ${day.contributionCount}件`}</title>
+            </rect>
+          ))
+        )}
+      </svg>
+      <figcaption class="meta-mono mt-3 text-ink-faint">
+        {contributions.calendar.totalContributions.toLocaleString('en-US')} contributions in the last year
+      </figcaption>
+    </figure>
+  ) : (
+    <p class="note-row" data-reason={contributions.reason}>(Activity unavailable right now)</p>
+  )
+}

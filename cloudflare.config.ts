@@ -39,6 +39,7 @@ export default defineConfig((ctx): CloudflareConfig => {
             MICROCMS_SERVICE_DOMAIN: bindings.secret(),
             MICROCMS_API_KEY: bindings.secret(),
             RESEND_API_KEY: bindings.secret(),
+            GH_CONTRIBUTIONS_TOKEN: bindings.secret(),
           },
         },
       }

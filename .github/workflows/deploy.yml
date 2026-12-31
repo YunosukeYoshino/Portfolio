@@ -77,11 +77,15 @@ jobs:
           MICROCMS_API_KEY=${{ secrets.MICROCMS_API_KEY }}
           RESEND_API_KEY=${{ secrets.RESEND_API_KEY }}
           EOF
+          if [ -n "$GH_CONTRIBUTIONS_TOKEN" ]; then
+            echo "GH_CONTRIBUTIONS_TOKEN=$GH_CONTRIBUTIONS_TOKEN" >> .worker-secrets.env
+          fi
           bunx wrangler deploy
           bunx wrangler secret bulk .worker-secrets.env
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GH_CONTRIBUTIONS_TOKEN: ${{ secrets.GH_CONTRIBUTIONS_TOKEN }}
 
       - name: Verify deployed assets
         run: bun run verify:deployment https://yunosukeyoshino.com/
