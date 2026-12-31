@@ -2,7 +2,8 @@
 import Layout from '../layouts/Layout.astro'
 import JsonLdScript from '@/components/seo/JsonLdScript.astro'
 import { createProfilePageSchema, createFAQSchema } from '@/components/seo/JsonLd'
-import { AUTHOR_NAME } from '@/lib/siteMetadata'
+import ContributionGraph from '@/components/github/ContributionGraph.astro'
+import { AUTHOR_NAME, SOCIAL_LINKS } from '@/lib/siteMetadata'
 
 const description =
   'アパレル販売からWebエンジニアへ転身したYunosuke Yoshinoの経歴。React、Astro、TypeScriptを用いたWebアプリ開発と、AIアプリ・ワークフロー自動化に取り組んでいます。'
@@ -72,6 +73,16 @@ const faqData = [
         </div>
       </div>
     ))}
+  </section>
+
+  <section class="mb-[var(--sectiongap)]">
+    <div class="mb-5 flex items-baseline justify-between">
+      <h2 class="label-mono">GitHub Activity</h2>
+      <a class="lnk meta-mono text-xs text-ink-label" href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+    <ContributionGraph server:defer>
+      <div slot="fallback" class="aspect-[686/88] w-full" aria-hidden="true"></div>
+    </ContributionGraph>
   </section>
 
   <section class="mb-[var(--sectiongap)]">

@@ -120,7 +120,7 @@ src/
 
 ## Safety & Guardrails
 - **Destructive Commands**: Never execute `git reset --hard`, `git clean -fd`, or force pushes without user explicit instruction. Keep commits local.
-- **Secrets Management**: Secrets (`MICROCMS_*`, `RESEND_API_KEY`) must remain in `.env.local` or Cloudflare Worker bindings. Never commit raw keys.
+- **Secrets Management**: Secrets (`MICROCMS_*`, `RESEND_API_KEY`, `GH_CONTRIBUTIONS_TOKEN`) must remain in `.env.local` or Cloudflare Worker bindings. Never commit raw keys.
 
 ## Git Workflow
 - Main branch: `main`
