@@ -11,13 +11,6 @@ const viewTransitionCss = () => {
 }
 
 describe('view transition CSS regressions', () => {
-  it('does not self-reference the slide offset custom property', () => {
-    const css = readFileSync(resolve(TEST_DIR, '../../globals.css'), 'utf8')
-
-    expect(css).not.toContain('--vt-slide-offset: calc(var(--vt-slide-offset) * -1);')
-    expect(css).not.toContain('--vt-slide-offset: var(--vt-slide-offset);')
-  })
-
   it('does not globally hide old article title snapshots', () => {
     const css = readFileSync(resolve(TEST_DIR, '../../globals.css'), 'utf8')
 
@@ -50,14 +43,11 @@ describe('view transition CSS regressions', () => {
     expect(viewTransitionCss()).not.toMatch(/\breverse\b/)
   })
 
-  it('fades and slides the page shell within a single keyframe per direction of travel', () => {
+  it('dissolves the page in place without moving it', () => {
     const css = viewTransitionCss()
 
-    for (const name of ['vt-page-exit', 'vt-page-enter']) {
-      const body = css.match(new RegExp(`@keyframes ${name} \\{([\\s\\S]*?)\\n\\}`))?.[1]
-      expect(body).toContain('opacity: 0')
-      expect(body).toContain('translateX(var(--vt-slide-offset))')
-    }
+    expect(css).toContain('@keyframes vt-page-enter')
+    expect(css).not.toMatch(/translate|--vt-slide/)
   })
 
   it('declares no view-transition keyframes that nothing uses', () => {

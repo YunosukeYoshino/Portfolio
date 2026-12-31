@@ -73,18 +73,9 @@ const ogImage = image ?? DEFAULT_OG_IMAGE_URL
     <link rel="api-catalog" href="/.well-known/api-catalog" />
     <link rel="describedby" type="application/xml" href="/sitemap.xml" />
     <ClientRouter />
-    {/* astro:before-swap で page-shell の view-transition-type (nav-forward / nav-back)
-        を決定する。優先順位:
-        1. data-transition-type（記事 Previous/Next リンク）
-        2. rel="prev"/"next"（ページネーション矢印）
-        3. 記事一覧⇔記事詳細の遷移からの forward/back 推測
-        4. ブラウザの実ナビゲーション方向（戻る操作なら back、それ以外は forward） */}
     <script is:inline>
-      const isArticle = (value) =>
-        /^\/article\/(?!page\/)/.test(new URL(String(value), location.origin).pathname)
-
-      if (!window.__vtTypeListenerAttached) {
-        window.__vtTypeListenerAttached = true
+      if (!window.__vtListenersAttached) {
+        window.__vtListenersAttached = true
 
         let outgoingScrollY = 0
 
@@ -98,38 +89,9 @@ const ogImage = image ?? DEFAULT_OG_IMAGE_URL
         document.addEventListener('astro:before-swap', (event) => {
           outgoingScrollY = window.scrollY
 
-          const types = event.viewTransition?.types
-          if (!types) return
-
-          const source = event.sourceElement
-          const explicit = source?.getAttribute?.('data-transition-type')
-          const rel = source?.getAttribute?.('rel')
-
-          let direction
-          if (explicit === 'forward' || explicit === 'back') {
-            direction = explicit
-          } else if (rel === 'prev') {
-            direction = 'back'
-          } else if (rel === 'next') {
-            direction = 'forward'
-          } else {
-            const fromArticle = isArticle(event.from)
-            const toArticle = isArticle(event.to)
-
-            if (toArticle && !fromArticle) {
-              direction = 'forward'
-            } else if (fromArticle && !toArticle) {
-              direction = 'back'
-            } else {
-              direction = event.direction === 'back' ? 'back' : 'forward'
-            }
-          }
-
-          types.add(direction === 'forward' ? 'nav-forward' : 'nav-back')
-
           const header = document.querySelector('body header')
           if (header && header.getBoundingClientRect().bottom <= 0) {
-            types.add('header-offscreen')
+            event.viewTransition?.types?.add('header-offscreen')
           }
         })
       }

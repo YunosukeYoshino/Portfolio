@@ -164,13 +164,8 @@
    specificity: an unlayered rule beats any layered one regardless of
    selector weight or declaration order). */
 :root {
-  --vt-duration-exit: 150ms;
-  --vt-duration-enter: 250ms;
-  --vt-delay-enter: 60ms;
-  --vt-slide-distance: 72px;
-  --vt-slide-offset: var(--vt-slide-distance);
-  --vt-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
-  --vt-ease-exit: cubic-bezier(0.16, 1, 0.3, 1);
+  --vt-duration-exit: 500ms;
+  --vt-duration-enter: 700ms;
 }
 
 /* Astro restores history scroll with scrollTo(x, y), which inherits smooth scrolling. */
@@ -182,13 +177,11 @@ html[data-astro-transition] {
   from {
     filter: blur(0);
     opacity: 1;
-    transform: translateX(0);
   }
 
   to {
     filter: blur(4px);
     opacity: 0;
-    transform: translateX(var(--vt-slide-offset));
   }
 }
 
@@ -196,13 +189,11 @@ html[data-astro-transition] {
   from {
     filter: blur(4px);
     opacity: 0;
-    transform: translateX(var(--vt-slide-offset));
   }
 
   to {
     filter: blur(0);
     opacity: 1;
-    transform: translateX(0);
   }
 }
 
@@ -224,24 +215,15 @@ html[data-astro-transition] {
 
 ::view-transition-old(page-shell) {
   top: var(--vt-scroll-delta, 0px);
+  animation: vt-page-exit var(--vt-duration-exit) var(--ease-standard) both;
 }
 
-html:active-view-transition-type(nav-forward, nav-back)::view-transition-old(page-shell) {
-  animation: vt-page-exit var(--vt-duration-exit) var(--vt-ease-exit) both;
-}
-
-html:active-view-transition-type(nav-forward, nav-back)::view-transition-new(page-shell) {
-  animation: vt-page-enter var(--vt-duration-enter) var(--vt-ease-enter) var(--vt-delay-enter) both;
-}
-
-html:active-view-transition-type(nav-forward)::view-transition-old(page-shell),
-html:active-view-transition-type(nav-back)::view-transition-new(page-shell) {
-  --vt-slide-offset: calc(var(--vt-slide-distance) * -1);
+::view-transition-new(page-shell) {
+  animation: vt-page-enter var(--vt-duration-enter) var(--ease-standard) both;
 }
 
 html:active-view-transition-type(header-offscreen)::view-transition-new(site-header) {
-  animation: vt-header-enter var(--vt-duration-enter) var(--vt-ease-enter) var(--vt-delay-enter)
-    both;
+  animation: vt-header-enter var(--vt-duration-enter) var(--ease-standard) both;
 }
 
 ::view-transition-group(site-header),
