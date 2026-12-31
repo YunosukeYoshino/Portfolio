@@ -104,7 +104,7 @@ async function fetchAllArticles(config: {
     const data = (await response.json()) as BlogListResponse
     allArticles.push(...data.contents)
 
-    if (allArticles.length >= data.totalCount) break
+    if (data.contents.length === 0 || allArticles.length >= data.totalCount) break
     offset += limit
   }
 
@@ -221,15 +221,21 @@ async function saveCache(cache: SeoMetadataCache): Promise<void> {
 
 // --- Diff Report ---
 
-function printDiff(_articleId: string, _original: string, _entry: SeoEntry): void {}
+function writeLine(message: string): void {
+  process.stdout.write(`${message}\n`)
+}
+
+function printDiff(articleId: string, original: string, entry: SeoEntry): void {
+  writeLine(`\n[${articleId}]`)
+  writeLine(`  original: ${original}`)
+  writeLine(`  seoTitle: ${entry.seoTitle}`)
+  writeLine(`  seoDesc : ${entry.seoDescription}`)
+}
 
 // --- Main ---
 
 async function main(): Promise<void> {
   const args = parseArgs()
-
-  if (args.slug) {
-  }
 
   const config = getMicroCMSConfig()
 
@@ -239,12 +245,13 @@ async function main(): Promise<void> {
   const updatedCache: Record<string, SeoEntry> = { ...cache }
 
   let processed = 0
-  let _skipped = 0
-  let _failed = 0
+  let skipped = 0
+  let failed = 0
 
   const targetArticles = args.slug ? articles.filter((a) => a.id === args.slug) : articles
 
   if (targetArticles.length === 0) {
+    writeLine(args.slug ? `Article not found: ${args.slug}` : 'No articles found.')
     return
   }
 
@@ -253,7 +260,7 @@ async function main(): Promise<void> {
     const cached = cache[article.id]
 
     if (!args.force && cached && cached.contentHash === contentHash) {
-      _skipped++
+      skipped++
       continue
     }
 
@@ -261,7 +268,7 @@ async function main(): Promise<void> {
     const result = await generateSeoMetadata(article)
 
     if (!result) {
-      _failed++
+      failed++
       continue
     }
 
@@ -286,7 +293,13 @@ async function main(): Promise<void> {
 
   if (!args.dryRun && processed > 0) {
     await saveCache(updatedCache)
+    writeLine(`\nSaved ${processed} updated entries (skipped: ${skipped}, failed: ${failed}).`)
   } else if (args.dryRun) {
+    writeLine(
+      `\n[dry-run] Would update ${processed} entries (skipped: ${skipped}, failed: ${failed}).`
+    )
+  } else {
+    writeLine(`\nNo updates needed (skipped: ${skipped}, failed: ${failed}).`)
   }
 }
 

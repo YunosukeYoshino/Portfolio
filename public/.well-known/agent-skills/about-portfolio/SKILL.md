@@ -34,7 +34,7 @@ Falls back to HTML if the article is in rich-text format.
 - **Name**: Yunosuke Yoshino
 - **Location**: Tokyo, Japan
 - **Specialisation**: Front-end development (e-commerce focus)
-- **Core skills**: React, Next.js, TanStack Start, TypeScript, Tailwind CSS, WebGL, GSAP, Cloudflare Workers
+- **Core skills**: React, Next.js, Astro, TypeScript, Tailwind CSS, AI Agents, MCP, Dify, n8n, Cloudflare Workers
 - **Contact**: https://yunosukeyoshino.com/contact
 - **Articles**: https://yunosukeyoshino.com/article/page/1
 - **API catalog**: https://yunosukeyoshino.com/.well-known/api-catalog
