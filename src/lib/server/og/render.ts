@@ -262,6 +262,18 @@ async function renderNodeToPng(node: SatoriNode, fonts: Font[]): Promise<Uint8Ar
   return resvg.render().asPng()
 }
 
+async function resolveRenderResources(
+  regularText: string,
+  boldText: string,
+  options?: RenderOgOptions
+): Promise<{ readonly avatarDataUri: string; readonly fonts: Font[] }> {
+  const [avatarDataUri, fonts] = await Promise.all([
+    options?.avatarDataUri ? Promise.resolve(options.avatarDataUri) : loadAvatarDataUri(),
+    options?.fonts ? Promise.resolve(options.fonts) : loadFontsForText(regularText, boldText),
+  ])
+  return { avatarDataUri, fonts }
+}
+
 /**
  * 記事タイトル入りの OGP 画像 (1200x630 PNG) を生成する。
  */
@@ -272,13 +284,11 @@ export async function renderArticleOgPng(
   const tokens = splitTitleTokens(title)
   const displayTitle = tokens.join('') || AUTHOR_NAME
   const fontSize = selectTitleFontSize(displayTitle)
-
-  const [avatarDataUri, fonts] = await Promise.all([
-    options?.avatarDataUri ? Promise.resolve(options.avatarDataUri) : loadAvatarDataUri(),
-    options?.fonts
-      ? Promise.resolve(options.fonts)
-      : loadFontsForText(`/ ${SITE_HOST}`, `${displayTitle}${AUTHOR_NAME}`),
-  ])
+  const { avatarDataUri, fonts } = await resolveRenderResources(
+    `/ ${SITE_HOST}`,
+    `${displayTitle}${AUTHOR_NAME}`,
+    options
+  )
 
   const titleBlock = el(
     'div',
@@ -304,12 +314,11 @@ export async function renderArticleOgPng(
  * サイト共通のデフォルト OGP 画像 (1200x630 PNG) を生成する。
  */
 export async function renderDefaultOgPng(options?: RenderOgOptions): Promise<Uint8Array> {
-  const [avatarDataUri, fonts] = await Promise.all([
-    options?.avatarDataUri ? Promise.resolve(options.avatarDataUri) : loadAvatarDataUri(),
-    options?.fonts
-      ? Promise.resolve(options.fonts)
-      : loadFontsForText(`${AUTHOR_TAGLINE}${DEFAULT_STACK_LINE}/ ${SITE_HOST}`, `${AUTHOR_NAME}`),
-  ])
+  const { avatarDataUri, fonts } = await resolveRenderResources(
+    `${AUTHOR_TAGLINE}${DEFAULT_STACK_LINE}/ ${SITE_HOST}`,
+    AUTHOR_NAME,
+    options
+  )
 
   const heroBlock = el(
     'div',

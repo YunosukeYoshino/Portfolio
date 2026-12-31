@@ -16,7 +16,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && bun run scripts/generate-og.ts",
     "preview": "astro build && astro preview",
     "typecheck": "vp check --no-fmt --no-lint",
     "test": "vp test",
@@ -29,7 +29,7 @@
     "seo:optimize": "bun run scripts/seo-optimize.ts",
     "seo:optimize:force": "bun run scripts/seo-optimize.ts --force",
     "seo:optimize:dry": "bun run scripts/seo-optimize.ts --dry-run",
-    "og:default": "bun run scripts/generate-default-og.ts",
+    "og:default": "bun run scripts/generate-og.ts --default-only",
     "verify:deployment": "bun run scripts/verify-deployment-assets.ts",
     "lighthouse": "bun run build && lhci autorun",
     "prepare": "vp config"
