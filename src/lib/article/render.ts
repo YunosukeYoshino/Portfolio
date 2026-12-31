@@ -2,70 +2,120 @@ import { isExternalUrl } from '@/lib/link'
 import { highlightContentCore } from '@/lib/server/highlight'
 import { parseContentMarkdownCore } from '@/lib/server/markdown'
 
+export interface TocHeading {
+  readonly id: string
+  readonly text: string
+  readonly level: 2 | 3
+}
+
+export interface RenderedArticle {
+  readonly html: string
+  readonly headings: readonly TocHeading[]
+}
+
 /**
- * microCMS 記事本文をビルド時に HTML へ描画する。
+ * microCMS 記事本文をビルド時に HTML へ描画し、見出し一覧（目次用）も抽出する。
  *
  * 1. Markdown（リッチエディタの # 見出し）を marked で HTML 化
  * 2. Shiki でコードブロックをハイライト
  * 3. TL;DR 段落と外部リンクの target/rel を付与
+ * 4. h2/h3 見出しへ一意 ID を付与しつつ目次データを収集
  *
  * 出力は Astro 側で set:html で注入する。元実装（TanStack loader + CodeHighlight
  * クライアント後処理）と等価な結果を作る。
  */
-export async function renderArticleContent(content: string): Promise<string> {
-  if (!content) return ''
+export async function renderArticleWithToc(content: string): Promise<RenderedArticle> {
+  if (!content) return { html: '', headings: [] }
   const { html: parsed } = await parseContentMarkdownCore(content)
   const highlighted = await highlightContentCore(parsed)
   return applyClientPostProcessing(highlighted)
+}
+
+export async function renderArticleContent(content: string): Promise<string> {
+  const { html } = await renderArticleWithToc(content)
+  return html
 }
 
 /**
  * 元実装の CodeHighlight ref コールバック相当の HTML 後処理。
  * ビルド時（サーバー）に文字列置換で完結させることで React island 不要にする。
  */
-function applyClientPostProcessing(html: string): string {
+function applyClientPostProcessing(html: string): RenderedArticle {
   return transformArticleHeadings(addTldrCallout(addExternalLinkAttrs(html)))
 }
 
-/** <h2> 見出しに Sue Park 風のドットディバイダーとサブテキスト(年代など)を付与する。 */
-function transformArticleHeadings(html: string): string {
-  const usedIds = new Map<string, number>()
+function decodeHeadingText(raw: string): string {
+  return raw
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&nbsp;/g, ' ')
+    .trim()
+}
 
-  return html.replace(
-    /<h2((?:\s[^>]*)?)>([\s\S]*?)<\/h2>/gi,
-    (_match, _attrs: string, body: string) => {
-      const rawText = body.replace(/<[^>]+>/g, '').trim()
+/** <h2>/<h3> 見出しに一意 ID を付与し、<h2> には Sue Park 風のドットディバイダーを適用する。 */
+function transformArticleHeadings(html: string): RenderedArticle {
+  const usedIds = new Map<string, number>()
+  const headings: TocHeading[] = []
+
+  const transformed = html.replace(
+    /<h([23])((?:\s[^>]*)?)>([\s\S]*?)<\/h\1>/gi,
+    (_match, levelStr: string, attrs: string, body: string) => {
+      const level: 2 | 3 = levelStr === '2' ? 2 : 3
+      const rawText = decodeHeadingText(body)
       let title = body.trim()
       let meta = ''
 
-      if (rawText.includes('|')) {
+      if (level === 2 && rawText.includes('|')) {
         const parts = body.split('|')
         title = parts[0].trim()
         meta = parts.slice(1).join('|').trim()
       }
 
-      const baseId = title
-        .replace(/<[^>]+>/g, '')
-        .trim()
+      const plainTitle = decodeHeadingText(title)
+      const baseId = plainTitle
         .toLowerCase()
         .replace(/[^\p{L}\p{N}\s_-]/gu, '')
         .replace(/\s+/g, '-')
 
-      let idAttr = ''
+      let uniqueId = ''
       if (baseId) {
         const count = (usedIds.get(baseId) ?? 0) + 1
         usedIds.set(baseId, count)
-        const uniqueId = count === 1 ? baseId : `${baseId}-${count}`
-        idAttr = ` id="${uniqueId}"`
+        uniqueId = count === 1 ? baseId : `${baseId}-${count}`
+        headings.push({ id: uniqueId, text: plainTitle, level })
       }
 
-      return `<h2${idAttr} class="flex items-center gap-3 mt-14 mb-6 group">
+      const idAttr = uniqueId ? ` id="${uniqueId}"` : ''
+      const focusAttr = uniqueId ? ' tabindex="-1"' : ''
+
+      if (level === 2) {
+        return `<h2${idAttr} class="flex items-center gap-3 mt-14 mb-6 scroll-mt-10 group"${focusAttr}>
       <span class="font-serif text-xl sm:text-2xl text-ink font-normal tracking-tight">${title}</span>
       <span class="flex-1 h-[2px] heading-divider-line opacity-40"></span>
       ${meta ? `<span class="font-mono text-xs text-ink-label whitespace-nowrap">${meta}</span>` : ''}
     </h2>`
+      }
+
+      const cleanedAttrs = attrs
+        .replace(/\s+id=(["'])[^"']*\1/gi, '')
+        .replace(/\s+tabindex=(["'])[^"']*\1/gi, '')
+      const classMatch = cleanedAttrs.match(/\s+class=(["'])([^"']*)\1/i)
+      const nextAttrs = classMatch
+        ? cleanedAttrs.replace(
+            /\s+class=(["'])([^"']*)\1/i,
+            ` class="${classMatch[2]} scroll-mt-10"`
+          )
+        : `${cleanedAttrs} class="scroll-mt-10"`
+
+      return `<h3${idAttr}${nextAttrs}${focusAttr}>${body}</h3>`
     }
   )
+
+  return { html: transformed, headings }
 }
 
 /** TL;DR で始まる段落に .tldr-callout を付与する。 */

@@ -1,0 +1,178 @@
+---
+import type { TocHeading } from '@/lib/article/render'
+
+interface Props {
+  readonly headings: readonly TocHeading[]
+  readonly variant: 'desktop' | 'mobile'
+}
+
+const { headings, variant } = Astro.props
+const hasToc = headings.length >= 2
+---
+
+{
+  hasToc && variant === 'desktop' && (
+    <aside
+      class="hidden min-[1280px]:block fixed right-0 top-0 bottom-0 z-40 pointer-events-none"
+      aria-label="目次"
+    >
+      <div class="pt-[200px] pr-8 min-[1440px]:pr-12 w-[236px] min-[1440px]:w-[272px] pointer-events-auto">
+        <p class="label-mono mb-3 text-[11px] text-ink-label">Contents</p>
+        <nav
+          aria-label="記事の目次"
+          data-toc-nav
+          class="toc-nav max-h-[calc(100vh-250px)] overflow-y-auto pr-1"
+        >
+          <ol class="border-l border-rule space-y-1">
+            {headings.map((heading) => (
+              <li>
+                <a
+                  href={`#${heading.id}`}
+                  class:list={[
+                    'block py-1 -ml-px border-l-2 border-transparent text-ink-faint hover:text-ink transition-colors duration-150 leading-snug',
+                    heading.level === 2 ? 'pl-3.5 text-[13px]' : 'pl-6 text-[12px]',
+                  ]}
+                >
+                  {heading.text}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </div>
+    </aside>
+  )
+}
+
+{
+  hasToc && variant === 'mobile' && (
+    <details class="toc-disclosure min-[1280px]:hidden mb-10 border-y border-rule py-3.5">
+      <summary class="toc-summary flex items-center gap-2 list-none cursor-pointer select-none">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="toc-chevron size-3.5 shrink-0 text-ink-label"
+          aria-hidden="true"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+        <span class="label-mono text-ink-label">Contents</span>
+        <span class="font-mono text-[11px] text-ink-faint">({headings.length})</span>
+      </summary>
+      <nav aria-label="記事の目次" class="pt-3.5 pb-1">
+        <ol class="ml-1.5 border-l border-rule space-y-1.5">
+          {headings.map((heading) => (
+            <li>
+              <a
+                href={`#${heading.id}`}
+                class:list={[
+                  'block py-0.5 text-ink-soft hover:text-ink transition-colors duration-150 leading-snug',
+                  heading.level === 2 ? 'pl-3.5 text-sm font-medium' : 'pl-6 text-[13px]',
+                ]}
+              >
+                {heading.text}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </details>
+  )
+}
+
+<script>
+  let tocController: AbortController | null = null
+  let tocObserver: IntersectionObserver | null = null
+
+  function setupArticleToc() {
+    tocController?.abort()
+    tocController = null
+    tocObserver?.disconnect()
+    tocObserver = null
+
+    const nav = document.querySelector<HTMLElement>('[data-toc-nav]')
+    if (!nav) return
+
+    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'))
+    if (links.length === 0) return
+
+    const controller = new AbortController()
+    tocController = controller
+    const { signal } = controller
+
+    const setActiveLink = (activeLink: HTMLAnchorElement | null, toggleFallbackClass: boolean) => {
+      for (const link of links) {
+        const isActive = link === activeLink
+        if (toggleFallbackClass) {
+          link.classList.toggle('target-current', isActive)
+        }
+        if (isActive) {
+          link.setAttribute('aria-current', 'true')
+        } else {
+          link.removeAttribute('aria-current')
+        }
+      }
+    }
+
+    if (CSS.supports('scroll-target-group: auto')) {
+      const syncAriaCurrent = () => {
+        const currentLink = nav.querySelector<HTMLAnchorElement>('a:target-current')
+        setActiveLink(currentLink, false)
+      }
+      syncAriaCurrent()
+      document.addEventListener('scrollend', syncAriaCurrent, { signal })
+      window.addEventListener('hashchange', syncAriaCurrent, { signal })
+      return
+    }
+
+    // Fallback for browsers without scroll-target-group (Safari / Firefox)
+    const pairs = links
+      .map((link) => {
+        const rawHref = link.getAttribute('href')
+        if (!rawHref) return null
+        const id = decodeURIComponent(rawHref.slice(1))
+        const target = document.getElementById(id)
+        return target ? { link, target } : null
+      })
+      .filter((item): item is { link: HTMLAnchorElement; target: HTMLElement } => item !== null)
+
+    if (pairs.length === 0) return
+
+    const updateActiveByPosition = () => {
+      const threshold = 120
+      let active: HTMLAnchorElement = pairs[0].link
+      for (const { link, target } of pairs) {
+        if (target.getBoundingClientRect().top <= threshold) {
+          active = link
+        } else {
+          break
+        }
+      }
+      setActiveLink(active, true)
+    }
+
+    const observer = new IntersectionObserver(updateActiveByPosition, {
+      rootMargin: '-120px 0px -65% 0px',
+      threshold: 0,
+    })
+    tocObserver = observer
+
+    for (const { target } of pairs) {
+      observer.observe(target)
+    }
+
+    window.addEventListener('scroll', updateActiveByPosition, { passive: true, signal })
+    window.addEventListener('hashchange', updateActiveByPosition, { signal })
+    updateActiveByPosition()
+  }
+
+  setupArticleToc()
+  document.addEventListener('astro:after-swap', setupArticleToc)
+</script>

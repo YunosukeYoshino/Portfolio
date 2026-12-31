@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test'
-import { renderArticleContent } from '../render'
+import { renderArticleContent, renderArticleWithToc } from '../render'
 
 describe('renderArticleContent headings and external links', () => {
   it('generates non-empty unique Unicode IDs for Japanese h2 headings', async () => {
@@ -49,5 +49,26 @@ describe('renderArticleContent headings and external links', () => {
     const html = await renderArticleContent('<p><a href="/about">About</a></p>')
 
     expect(html).toBe('<p><a href="/about">About</a></p>')
+  })
+
+  it('extracts h2 and h3 headings in order with deduplicated IDs and tabindex="-1"', async () => {
+    const { html, headings } = await renderArticleWithToc(
+      '<h2>2026年前半 | 2026</h2><h3 id="random-id">詳細 &amp; 検証</h3><h3>詳細 &amp; 検証</h3><h2>まとめ</h2>'
+    )
+
+    expect(headings).toEqual([
+      { id: '2026年前半', text: '2026年前半', level: 2 },
+      { id: '詳細-検証', text: '詳細 & 検証', level: 3 },
+      { id: '詳細-検証-2', text: '詳細 & 検証', level: 3 },
+      { id: 'まとめ', text: 'まとめ', level: 2 },
+    ])
+    expect(html).toContain('id="2026年前半"')
+    expect(html).toContain('id="詳細-検証" class="scroll-mt-10" tabindex="-1"')
+    expect(html).toContain('id="詳細-検証-2" class="scroll-mt-10" tabindex="-1"')
+    expect(html).not.toContain('id="random-id"')
+  })
+
+  it('returns empty headings for empty content', async () => {
+    expect(await renderArticleWithToc('')).toEqual({ html: '', headings: [] })
   })
 })

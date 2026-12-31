@@ -487,4 +487,53 @@ html:active-view-transition-type(nav-back)::view-transition-new(page-shell) {
   .sup-badge:hover {
     color: #c2410c;
   }
+
+  /* Article Table of Contents — native CSS scroll-target-group with JS fallback */
+  .toc-nav {
+    scroll-target-group: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-rule-strong) transparent;
+  }
+
+  .toc-nav a:is(:target-current, .target-current) {
+    border-left-color: var(--color-ink);
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+
+  /* Mobile collapsible TOC disclosure */
+  .toc-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .toc-summary .toc-chevron {
+    rotate: -90deg;
+  }
+
+  .toc-disclosure[open] > .toc-summary .toc-chevron {
+    rotate: 0deg;
+  }
+
+  .toc-disclosure::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  .toc-disclosure:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .toc-summary .toc-chevron {
+      transition: rotate 0.2s var(--ease-standard);
+    }
+
+    .toc-disclosure::details-content {
+      transition: block-size, content-visibility, display;
+      transition-duration: 0.24s;
+      transition-timing-function: var(--ease-standard);
+      transition-behavior: allow-discrete;
+    }
+  }
 }

@@ -2,10 +2,11 @@
 import { getCollection, getEntry } from 'astro:content'
 import ArticleCta from '@/components/article/ArticleCta.astro'
 import ArticleSidebar from '@/components/article/ArticleSidebar.astro'
+import ArticleToc from '@/components/article/ArticleToc.astro'
 import JsonLdScript from '@/components/seo/JsonLdScript.astro'
 import { createArticleSchema, createBreadcrumbSchema } from '@/components/seo/JsonLd'
 import Layout from '@/layouts/Layout.astro'
-import { renderArticleContent } from '@/lib/article/render'
+import { renderArticleWithToc } from '@/lib/article/render'
 import { getSeoDescription, getSeoTitle } from '@/lib/seoMetadata'
 import { toCanonicalUrl } from '@/lib/siteMetadata'
 import { formatDate } from '@/lib/utils'
@@ -24,7 +25,7 @@ if (!entry) {
 }
 
 const article = entry.data
-const renderedContent = await renderArticleContent(article.content)
+const { html: renderedContent, headings } = await renderArticleWithToc(article.content)
 const seoTitle = getSeoTitle(slug, article.title)
 const description = getSeoDescription(slug, article.content)
 const articleSchema = createArticleSchema(
@@ -66,6 +67,9 @@ const eyecatchSrc = article.eyecatch
   {/* 左側固定デスクトップナビゲーション */}
   <ArticleSidebar backUrl="/article/page/1" backLabel="Writing" />
 
+  {/* 右側固定デスクトップ目次 */}
+  <ArticleToc headings={headings} variant="desktop" />
+
   <div class="relative w-full min-h-screen">
     {/* 背景ドットグリッド */}
     <div aria-hidden="true" class="paper-grid-background"></div>
@@ -106,6 +110,9 @@ const eyecatchSrc = article.eyecatch
             )
           }
         </header>
+
+        {/* モバイル・タブレット用 折りたたみ目次 */}
+        <ArticleToc headings={headings} variant="mobile" />
 
         {/* 記事本文 */}
         <div
