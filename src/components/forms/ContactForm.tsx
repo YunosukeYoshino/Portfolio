@@ -58,12 +58,7 @@ export default function ContactForm() {
     setSubmitStatus({ type: null, message: '' })
 
     try {
-      const apiUrl =
-        process.env.NODE_ENV === 'production'
-          ? 'https://yunosukeyoshino.com/api/contact/'
-          : '/api/contact/'
-
-      const response = await fetch(apiUrl, {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

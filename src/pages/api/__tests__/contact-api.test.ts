@@ -149,6 +149,55 @@ describe('POST /api/contact', () => {
     expect(response.headers.get('retry-after')).toBe('60')
     expect(calls).toHaveLength(0)
   })
+
+  it('allows preview worker origin with account subdomain', async () => {
+    const { calls, restore } = stubFetch()
+    restoreFetch = restore
+    const previewOrigin = 'https://yunosuke-portfolio-preview.my-account.workers.dev'
+
+    const response = await POST({
+      request: buildRequest('POST', validBody(), { origin: previewOrigin }),
+    } as unknown as Parameters<typeof POST>[0])
+
+    expect(response.status).toBe(200)
+    expect(response.headers.get('access-control-allow-origin')).toBe(previewOrigin)
+    expect(calls.length).toBeGreaterThan(0)
+  })
+
+  it('returns 400 for malformed JSON body instead of 500', async () => {
+    const { calls, restore } = stubFetch()
+    restoreFetch = restore
+
+    const response = await POST({
+      request: new Request('https://yunosukeyoshino.com/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', origin: ALLOWED_ORIGIN },
+        body: '{invalid json',
+      }),
+    } as unknown as Parameters<typeof POST>[0])
+
+    expect(response.status).toBe(400)
+    expect(calls).toHaveLength(0)
+  })
+
+  it('fails open when rate-limit cache contains corrupted JSON', async () => {
+    const store = new Map<string, string>([
+      ['https://rate-limit/portfolio-contact/203.0.113.10', 'not-json'],
+    ])
+    restoreCaches = stubCachesWith(store)
+    const { calls, restore } = stubFetch()
+    restoreFetch = restore
+
+    const response = await POST({
+      request: buildRequest('POST', validBody(), {
+        origin: ALLOWED_ORIGIN,
+        'cf-connecting-ip': '203.0.113.10',
+      }),
+    } as unknown as Parameters<typeof POST>[0])
+
+    expect(response.status).toBe(200)
+    expect(calls.length).toBeGreaterThan(0)
+  })
 })
 
 describe('OPTIONS /api/contact (preflight)', () => {
@@ -168,6 +217,7 @@ describe('OPTIONS /api/contact (preflight)', () => {
 
     expect(response.status).toBe(403)
     expect(response.headers.get('access-control-allow-origin')).toBeNull()
+    expect(response.headers.get('vary')).toBe('Origin')
   })
 
   it('allows a preflight with no Origin header and still advertises methods', async () => {
