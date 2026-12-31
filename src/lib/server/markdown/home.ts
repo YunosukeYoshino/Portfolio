@@ -8,9 +8,9 @@ export const homeMarkdown = `# ${AUTHOR_NAME} — Portfolio
 
 ## About
 
-Full-stack engineer focused on building high-performance web applications and AI-powered products with React, Astro, and TypeScript. Previously in apparel retail; now building software in Tokyo.
+Full-stack engineer focused on building high-performance web applications and AI-powered products with React, Astro, TypeScript, and Cloudflare. Previously in apparel retail; now building software in Tokyo.
 
-Driving AI-agentic coding and workflow automation with Claude, Codex, Dify, n8n, and MCP — bridging fast product execution with automated workflows.
+Driving AI-agentic coding and workflow automation with Claude Code, Codex, GrokBot, T3 Code, Devin, and MCP — bridging fast product execution with automated workflows.
 
 - **Location**: Tokyo, Japan
 - **Specialisation**: Full-stack web development, AI apps & automated workflows
@@ -30,9 +30,8 @@ ${workItemsMarkdown}
 - React / Next.js / Astro
 - TypeScript / JavaScript
 - Tailwind CSS
-- AI apps & agentic coding (Claude, Codex, MCP)
-- Workflow automation (Dify, n8n)
-- Cloudflare Workers
+- Cloudflare (Workers / Edge)
+- AI agents & coding workflows (Claude Code, Codex, GrokBot, T3 Code, Devin, MCP)
 
 ## Articles
 

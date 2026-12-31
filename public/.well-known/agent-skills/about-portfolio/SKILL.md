@@ -34,7 +34,7 @@ Falls back to HTML if the article is in rich-text format.
 - **Name**: Yunosuke Yoshino
 - **Location**: Tokyo, Japan
 - **Specialisation**: Full-stack web development, AI apps & automated workflows
-- **Core skills**: React, Next.js, Astro, TypeScript, Tailwind CSS, AI Agents, MCP, Dify, n8n, Cloudflare Workers
+- **Core skills**: React, Next.js, Astro, TypeScript, Tailwind CSS, Cloudflare, Claude Code, Codex, GrokBot, T3 Code, Devin, MCP
 - **Contact**: https://yunosukeyoshino.com/contact
 - **Articles**: https://yunosukeyoshino.com/article/page/1
 - **API catalog**: https://yunosukeyoshino.com/.well-known/api-catalog

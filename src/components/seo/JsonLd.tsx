@@ -15,7 +15,7 @@ export const createPersonSchema = () => ({
   '@type': 'Person',
   name: AUTHOR_NAME,
   description:
-    'フルスタックエンジニア。React、Astro、TypeScriptによるWebアプリ開発と、AIアプリ・ワークフロー自動化を専門としています。',
+    'フルスタックエンジニア。React、Astro、TypeScript、CloudflareによるWebアプリ開発と、Claude Code、Codex、GrokBot、T3 Code、Devin、MCPを用いたAIアプリ・ワークフロー自動化を専門としています。',
   url: SITE_URL,
   sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin, SOCIAL_LINKS.twitter],
   jobTitle: AUTHOR_JOB_TITLE,
@@ -29,11 +29,17 @@ export const createPersonSchema = () => ({
     'Astro',
     'TypeScript',
     'JavaScript',
+    'Cloudflare',
     'フルスタック開発',
     'AI アプリ開発',
     'AI エージェント',
+    'Claude Code',
+    'Codex',
+    'GrokBot',
+    'T3 Code',
+    'Devin',
     'MCP (Model Context Protocol)',
-    'n8n / 自動化ワークフロー',
+    '自動化ワークフロー',
   ],
 })
 

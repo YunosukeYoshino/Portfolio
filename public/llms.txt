@@ -1,6 +1,6 @@
 # Yunosuke Yoshino - Portfolio & Profile
 
-> Full-stack engineer building AI apps & workflows (React, Astro, TypeScript, Claude, Codex, Dify, n8n, MCP).
+> Full-stack engineer building AI apps & workflows (React, Astro, TypeScript, Cloudflare, Claude Code, Codex, GrokBot, T3 Code, Devin, MCP).
 
 ## Profile & Background
 - Name: Yunosuke Yoshino
@@ -9,8 +9,8 @@
 - Main Focus: Building high-performance web applications, AI-powered apps, and automated workflows via AI agents & MCP.
 
 ## Core Technical Skills
-- Web / Full-Stack: React, Next.js, Astro, TypeScript, JavaScript, Tailwind CSS, Cloudflare Workers
-- AI & Automation: Claude, Codex, Dify, n8n, MCP (Model Context Protocol) Servers, AI Agents
+- Web / Full-Stack: React, Next.js, Astro, TypeScript, JavaScript, Tailwind CSS, Cloudflare (Workers / Edge)
+- AI & Automation: Claude Code, Codex, GrokBot, T3 Code, Devin, MCP (Model Context Protocol) Servers, AI Agents
 - Build & Tools: Vite, Bun, Git/GitHub
 
 ## Key Pages
