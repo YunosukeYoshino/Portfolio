@@ -125,6 +125,22 @@ describe('middleware の Vary / Cache-Control 付与', () => {
     expect(response.headers.get('cache-control')).toBe('no-store')
   })
 
+  it('上流が設定したセキュリティヘッダは上書きせず不足分のみ補う', async () => {
+    const response: Response = await invoke(
+      contextFor('/'),
+      async () =>
+        new Response('<!doctype html>', {
+          headers: {
+            'Content-Type': 'text/html; charset=utf-8',
+            'X-Frame-Options': 'SAMEORIGIN',
+          },
+        })
+    )
+
+    expect(response.headers.get('x-frame-options')).toBe('SAMEORIGIN')
+    expect(response.headers.get('x-content-type-options')).toBe('nosniff')
+  })
+
   it('HTML 以外の応答には Vary / Cache-Control を付けずセキュリティヘッダを付与する', async () => {
     const response: Response = await invoke(
       contextFor('/api/contact'),

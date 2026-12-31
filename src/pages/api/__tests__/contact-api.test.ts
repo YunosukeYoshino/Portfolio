@@ -164,6 +164,22 @@ describe('POST /api/contact', () => {
     expect(calls.length).toBeGreaterThan(0)
   })
 
+  it.each([
+    'https://yunosuke-portfolio-preview.my-account.workers.dev.evil.com',
+    'https://yunosuke-portfolio-preview.workers.dev',
+    'https://yunosuke-portfolio-preview.a.b.workers.dev',
+  ])('rejects spoofed preview worker origin %s with 403', async (spoofedOrigin) => {
+    const { calls, restore } = stubFetch()
+    restoreFetch = restore
+
+    const response = await POST({
+      request: buildRequest('POST', validBody(), { origin: spoofedOrigin }),
+    } as unknown as Parameters<typeof POST>[0])
+
+    expect(response.status).toBe(403)
+    expect(calls).toHaveLength(0)
+  })
+
   it('returns 400 for malformed JSON body instead of 500', async () => {
     const { calls, restore } = stubFetch()
     restoreFetch = restore

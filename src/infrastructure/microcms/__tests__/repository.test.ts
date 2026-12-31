@@ -1,12 +1,10 @@
-import { afterEach, describe, expect, it } from 'vite-plus/test'
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test'
 import { MicroCMSClient } from '../client'
 import { MicroCMSBlogRepository } from '../repository'
 
 describe('MicroCMSClient & MicroCMSBlogRepository', () => {
-  const originalFetch = globalThis.fetch
-
   afterEach(() => {
-    globalThis.fetch = originalFetch
+    vi.restoreAllMocks()
   })
 
   it('does not fall back to mock data in production when credentials are missing', async () => {
@@ -40,7 +38,7 @@ describe('MicroCMSClient & MicroCMSBlogRepository', () => {
 
   it('paginates getAllIds with limit=100 instead of exceeding microCMS limit', async () => {
     const requestedUrls: URL[] = []
-    globalThis.fetch = (async (input: string | URL | Request) => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
       const url = new URL(input instanceof Request ? input.url : input.toString())
       requestedUrls.push(url)
       const offset = Number(url.searchParams.get('offset') ?? '0')
@@ -49,7 +47,7 @@ describe('MicroCMSClient & MicroCMSBlogRepository', () => {
       const count = Math.max(0, Math.min(limit, totalCount - offset))
       const contents = Array.from({ length: count }, (_, i) => ({ id: `post-${offset + i + 1}` }))
       return new Response(JSON.stringify({ contents, totalCount, offset, limit }), { status: 200 })
-    }) as typeof fetch
+    })
 
     const client = new MicroCMSClient({
       serviceDomain: 'example.microcms.io',
@@ -71,10 +69,10 @@ describe('MicroCMSClient & MicroCMSBlogRepository', () => {
 
   it('URL-encodes id in findById requests', async () => {
     let requestedUrl = ''
-    globalThis.fetch = (async (input: string | URL | Request) => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
       requestedUrl = input instanceof Request ? input.url : input.toString()
       return new Response(JSON.stringify({ id: 'safe' }), { status: 200 })
-    }) as typeof fetch
+    })
 
     const client = new MicroCMSClient({
       serviceDomain: 'example.microcms.io',
@@ -86,5 +84,26 @@ describe('MicroCMSClient & MicroCMSBlogRepository', () => {
 
     await repository.findById('../secret?draftKey=1')
     expect(requestedUrl).toBe('https://example.microcms.io/api/v1/blogs/..%2Fsecret%3FdraftKey%3D1')
+  })
+
+  it('stops paginating getAllIds when API returns empty contents despite nonzero totalCount', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(
+      async () =>
+        new Response(JSON.stringify({ contents: [], totalCount: 500, offset: 0, limit: 100 }), {
+          status: 200,
+        })
+    )
+
+    const client = new MicroCMSClient({
+      serviceDomain: 'example.microcms.io',
+      apiKey: 'secret-key',
+      isDevelopment: false,
+      isProduction: true,
+    })
+    const repository = new MicroCMSBlogRepository(client)
+
+    const ids = await repository.getAllIds()
+    expect(ids).toEqual([])
+    expect(fetchSpy).toHaveBeenCalledTimes(1)
   })
 })
