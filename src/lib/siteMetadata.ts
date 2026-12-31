@@ -5,6 +5,7 @@ export const AUTHOR_JOB_TITLE = 'フルスタックエンジニア'
 export const SITE_NAME = `${AUTHOR_NAME} Portfolio`
 export const DEFAULT_SITE_DESCRIPTION =
   'フルスタックエンジニア Yunosuke Yoshinoのポートフォリオサイト。React、Astro、TypeScriptを用いたWebアプリ開発に加え、Claude、Codex、Dify、n8n、MCPを活用したAIアプリ開発・ワークフロー自動化に取り組んでいます。'
+export const WRITING_TAGLINE = 'Notes on web engineering, AI apps, and automated workflows.'
 export const WRITING_DESCRIPTION =
   'Web開発、AIアプリ、ワークフロー自動化についての技術記事をまとめています。'
 export const DEFAULT_OG_IMAGE_URL = `${SITE_URL}/assets/og-image.png`

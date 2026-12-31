@@ -11,7 +11,12 @@ import {
   getArticleFeedPage,
   microcmsArticleSourceAdapter,
 } from '@/lib/article/feed'
-import { AUTHOR_NAME, WRITING_DESCRIPTION, toCanonicalUrl } from '@/lib/siteMetadata'
+import {
+  AUTHOR_NAME,
+  WRITING_DESCRIPTION,
+  WRITING_TAGLINE,
+  toCanonicalUrl,
+} from '@/lib/siteMetadata'
 import { formatDateEditorial } from '@/lib/utils'
 
 interface PageProps {
@@ -73,7 +78,10 @@ const breadcrumbSchema = createBreadcrumbSchema([
   <JsonLdScript data={blogSchema} />
   <JsonLdScript data={breadcrumbSchema} />
   <section class="mb-[var(--sectiongap)]">
-    <h1 class="label-mono mb-5">{currentPage === 1 ? 'Writing' : `Writing — Page ${currentPage}`}</h1>
+    <header class="mb-10">
+      <h1 class="label-mono mb-5">{currentPage === 1 ? 'Writing' : `Writing — Page ${currentPage}`}</h1>
+      <p class="text-base text-ink-body">{WRITING_TAGLINE}</p>
+    </header>
 
     {
       items.length === 0 ? (
