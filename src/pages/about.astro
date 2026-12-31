@@ -81,7 +81,10 @@ const faqData = [
       <a class="lnk meta-mono text-xs text-ink-label" href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
     <ContributionGraph server:defer>
-      <div slot="fallback" class="aspect-[686/88] w-full" aria-hidden="true"></div>
+      <div slot="fallback" aria-hidden="true">
+        <div class="aspect-[686/88] w-full"></div>
+        <p class="meta-mono invisible mt-3">&nbsp;</p>
+      </div>
     </ContributionGraph>
   </section>
 
