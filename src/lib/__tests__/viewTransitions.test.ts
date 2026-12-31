@@ -5,6 +5,11 @@ import { fileURLToPath } from 'node:url'
 
 const TEST_DIR = fileURLToPath(new URL('.', import.meta.url))
 
+const viewTransitionCss = () => {
+  const css = readFileSync(resolve(TEST_DIR, '../../globals.css'), 'utf8')
+  return css.slice(css.indexOf('/* View Transitions'), css.indexOf('/* Component Styles */'))
+}
+
 describe('view transition CSS regressions', () => {
   it('does not self-reference the slide offset custom property', () => {
     const css = readFileSync(resolve(TEST_DIR, '../../globals.css'), 'utf8')
@@ -39,5 +44,40 @@ describe('view transition CSS regressions', () => {
 
     expect(layerBaseBody).not.toContain('--vt-duration-exit')
     expect(css).toContain('--vt-duration-exit')
+  })
+
+  it('does not reverse page-shell animations, which would flip ease-out into ease-in', () => {
+    expect(viewTransitionCss()).not.toMatch(/\breverse\b/)
+  })
+
+  it('fades and slides the page shell within a single keyframe per direction of travel', () => {
+    const css = viewTransitionCss()
+
+    for (const name of ['vt-page-exit', 'vt-page-enter']) {
+      const body = css.match(new RegExp(`@keyframes ${name} \\{([\\s\\S]*?)\\n\\}`))?.[1]
+      expect(body).toContain('opacity: 0')
+      expect(body).toContain('translateX(var(--vt-slide-offset))')
+    }
+  })
+
+  it('declares no view-transition keyframes that nothing uses', () => {
+    const css = viewTransitionCss()
+    const names = [...css.matchAll(/@keyframes (vt-[\w-]+)/g)].map((match) => match[1])
+
+    expect(names.length).toBeGreaterThan(0)
+    for (const name of names) {
+      expect(css.split(new RegExp(`\\b${name}\\b`)).length - 1).toBeGreaterThan(1)
+    }
+  })
+
+  it('restores scroll instantly while a transition is running', () => {
+    expect(viewTransitionCss()).toMatch(/html\[data-astro-transition\] \{\s*scroll-behavior: auto;/)
+  })
+
+  it('keeps the outgoing page at the scroll position it was left at', () => {
+    const layout = readFileSync(resolve(TEST_DIR, '../../layouts/Layout.astro'), 'utf8')
+
+    expect(viewTransitionCss()).toContain('top: var(--vt-scroll-delta, 0px);')
+    expect(layout).toMatch(/setProperty\(\s*'--vt-scroll-delta'/)
   })
 })

@@ -86,7 +86,18 @@ const ogImage = image ?? DEFAULT_OG_IMAGE_URL
       if (!window.__vtTypeListenerAttached) {
         window.__vtTypeListenerAttached = true
 
+        let outgoingScrollY = 0
+
+        document.addEventListener('astro:after-swap', () => {
+          document.documentElement.style.setProperty(
+            '--vt-scroll-delta',
+            `${window.scrollY - outgoingScrollY}px`
+          )
+        })
+
         document.addEventListener('astro:before-swap', (event) => {
+          outgoingScrollY = window.scrollY
+
           const types = event.viewTransition?.types
           if (!types) return
 
@@ -115,6 +126,11 @@ const ogImage = image ?? DEFAULT_OG_IMAGE_URL
           }
 
           types.add(direction === 'forward' ? 'nav-forward' : 'nav-back')
+
+          const header = document.querySelector('body header')
+          if (header && header.getBoundingClientRect().bottom <= 0) {
+            types.add('header-offscreen')
+          }
         })
       }
     </script>
