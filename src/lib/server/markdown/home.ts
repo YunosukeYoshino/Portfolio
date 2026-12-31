@@ -16,6 +16,7 @@ Driving AI-agentic coding and workflow automation with Claude, Codex, Dify, n8n,
 - **Specialisation**: Full-stack web development, AI apps & automated workflows
 - **GitHub**: ${SOCIAL_LINKS.github}
 - **LinkedIn**: ${SOCIAL_LINKS.linkedin}
+- **Email**: ${SOCIAL_LINKS.email}
 - **Contact**: [Contact form](${SITE_URL}/contact)
 
 ## Work
@@ -28,7 +29,6 @@ ${workItemsMarkdown}
 
 - React / Next.js / Astro
 - TypeScript / JavaScript
-- TanStack Start / React Router
 - Tailwind CSS
 - AI apps & agentic coding (Claude, Codex, MCP)
 - Workflow automation (Dify, n8n)

@@ -5,7 +5,7 @@ description: Retrieve information about Yunosuke Yoshino's portfolio — skills,
 
 # About Yunosuke Yoshino — Portfolio Information
 
-Yunosuke Yoshino is a front-end developer based in Tokyo, Japan, specialising in e-commerce.
+Yunosuke Yoshino is a full-stack engineer based in Tokyo, Japan, building web applications, AI apps, and automated workflows.
 
 ## Retrieve portfolio information (Markdown)
 
@@ -33,7 +33,7 @@ Falls back to HTML if the article is in rich-text format.
 
 - **Name**: Yunosuke Yoshino
 - **Location**: Tokyo, Japan
-- **Specialisation**: Front-end development (e-commerce focus)
+- **Specialisation**: Full-stack web development, AI apps & automated workflows
 - **Core skills**: React, Next.js, Astro, TypeScript, Tailwind CSS, AI Agents, MCP, Dify, n8n, Cloudflare Workers
 - **Contact**: https://yunosukeyoshino.com/contact
 - **Articles**: https://yunosukeyoshino.com/article/page/1

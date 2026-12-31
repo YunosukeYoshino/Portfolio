@@ -6,7 +6,7 @@
       "type": "retrieval",
       "description": "Retrieve information about Yunosuke Yoshino's portfolio: skills, works, background, and contact details.",
       "url": "https://yunosukeyoshino.com/.well-known/agent-skills/about-portfolio/SKILL.md",
-      "sha256": "ba19da6d0d834067282930f2798e54d50afbe7c79701d3da702bbec57baeacd4"
+      "sha256": "3b2f8a50375258f8006fac330c50b9787d8ff0e7bc0d3910801ef4f6ee41d55b"
     },
     {
       "name": "contact",
