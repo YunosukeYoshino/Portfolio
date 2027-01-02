@@ -7,6 +7,7 @@ import JsonLdScript from '@/components/seo/JsonLdScript.astro'
 import { createArticleSchema, createBreadcrumbSchema } from '@/components/seo/JsonLd'
 import Layout from '@/layouts/Layout.astro'
 import { renderArticleWithToc } from '@/lib/article/render'
+import { splitTitlePhrases } from '@/lib/article/title'
 import { getSeoDescription, getSeoTitle } from '@/lib/seoMetadata'
 import { toArticleOgImageUrl, toCanonicalUrl } from '@/lib/siteMetadata'
 import { formatDate } from '@/lib/utils'
@@ -95,7 +96,12 @@ const eyecatchSrc = article.eyecatch
           </p>
 
           <h1 class="text-3xl sm:text-4xl lg:text-[40px] font-serif text-ink leading-[1.22] tracking-tight text-balance mb-8 font-normal">
-            {article.title}
+            {splitTitlePhrases(article.title).map((phrase) => (
+              <Fragment>
+                {phrase.spaceBefore && ' '}
+                <span class="inline-block">{phrase.text}</span>
+              </Fragment>
+            ))}
           </h1>
 
           {

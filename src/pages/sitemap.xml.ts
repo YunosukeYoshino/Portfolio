@@ -2,15 +2,7 @@ import type { APIRoute } from 'astro'
 
 import { useCases } from '@/infrastructure/di'
 import { SITE_URL } from '@/lib/siteMetadata'
-
-function escapeXml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;')
-}
+import { escapeXml } from '@/lib/xml'
 
 // ビルド時に静的生成（全記事 slug を取得して網羅）。
 export const GET: APIRoute = async () => {

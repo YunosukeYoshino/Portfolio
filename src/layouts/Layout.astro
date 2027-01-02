@@ -9,8 +9,10 @@ import {
   DEFAULT_SITE_DESCRIPTION,
   GA_TRACKING_ID,
   GOOGLE_SITE_VERIFICATION,
+  SITE_NAME,
   toCanonicalUrl,
 } from '@/lib/siteMetadata'
+import { RSS_PATH } from '@/lib/article/rss'
 
 interface Props {
   /** Render the site name as the page h1. Only the index page should set this. */
@@ -72,6 +74,7 @@ const ogImage = image ?? DEFAULT_OG_IMAGE_URL
     {/* LLM クライアント向けの発見手がかり（HTTP Link ヘッダの静的ルート代替） */}
     <link rel="api-catalog" href="/.well-known/api-catalog" />
     <link rel="describedby" type="application/xml" href="/sitemap.xml" />
+    <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href={RSS_PATH} />
     <ClientRouter />
     <script is:inline>
       if (!window.__vtListenersAttached) {
