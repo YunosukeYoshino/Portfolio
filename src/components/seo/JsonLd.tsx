@@ -27,10 +27,6 @@ export const createPersonSchema = () => ({
     'フルスタックエンジニア。React、Astro、TypeScript、CloudflareによるWebアプリ開発と、Claude Code、Codex、GrokBot、T3 Code、Devin、MCPを用いたAIアプリ・ワークフロー自動化を専門としています。',
   sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin, SOCIAL_LINKS.twitter],
   jobTitle: AUTHOR_JOB_TITLE,
-  worksFor: {
-    '@type': 'Organization',
-    name: 'フリーランス',
-  },
   knowsAbout: [
     'React',
     'Next.js',
