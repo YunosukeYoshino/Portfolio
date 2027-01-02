@@ -37,6 +37,7 @@
   "dependencies": {
     "@astrojs/cloudflare": "^14.1.4",
     "@astrojs/react": "^6.0.1",
+    "@fontsource-variable/crimson-pro": "^6.0.1",
     "@hookform/resolvers": "^5.4.0",
     "@tailwindcss/typography": "^0.5.20",
     "astro": "^7.1.3",

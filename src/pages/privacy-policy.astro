@@ -1,5 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import { PAGE_DATES } from '@/lib/pageDates'
+import { AUTHOR_NAME, SOCIAL_LINKS } from '@/lib/siteMetadata'
+import { formatDate } from '@/lib/utils'
+
+const revisedAt = PAGE_DATES['/privacy-policy/']
 
 const description = 'Yunosuke Yoshinoのポートフォリオサイトのプライバシーポリシー'
 ---
@@ -17,6 +22,10 @@ const description = 'Yunosuke Yoshinoのポートフォリオサイトのプラ�
         <h1 class="label-mono mb-5">Privacy Policy</h1>
         <p class="text-base text-ink-body">
           本サイトで取得する情報と、その利用目的、第三者サービスの取り扱いについてまとめています。
+        </p>
+        <p class="mt-3 text-sm text-ink-label">
+          運営者: {AUTHOR_NAME}
+          {revisedAt && <Fragment> · 最終改定日: <time datetime={revisedAt}>{formatDate(revisedAt)}</time></Fragment>}
         </p>
       </header>
 
@@ -76,6 +85,9 @@ const description = 'Yunosuke Yoshinoのポートフォリオサイトのプラ�
             個人情報を第三者に販売、取引、または譲渡することはありません。ただし、上記のGoogle
             Analyticsなど、ウェブサイトの基本的な統計情報を取得するための第三者サービスを利用する場合があります。
           </p>
+          <p class="mb-4">
+            お問い合わせフォームに入力された内容は、メール送信サービスのResendを通じて運営者と送信者ご本人にメールで送信されます。
+          </p>
         </section>
 
         <section class="mb-10">
@@ -89,8 +101,7 @@ const description = 'Yunosuke Yoshinoのポートフォリオサイトのプラ�
           <h2 class="mb-4 text-lg font-semibold">お問い合わせ</h2>
           <p class="mb-4">
             このプライバシーポリシーやお客様のデータに関してご質問がございましたら、
-            {/* TODO: HydratedEmailLink island に戻す（info@yunosukeyoshino.com） */}
-            <a class="lnk" href="mailto:info@yunosukeyoshino.com">info@yunosukeyoshino.com</a>
+            <a class="lnk" href={`mailto:${SOCIAL_LINKS.email}`}>{SOCIAL_LINKS.email}</a>
             までお気軽にお問い合わせください。
           </p>
         </section>

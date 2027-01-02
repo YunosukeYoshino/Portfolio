@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content'
 import JsonLdScript from '@/components/seo/JsonLdScript.astro'
 import { createWebsiteSchema } from '@/components/seo/JsonLd'
 import Layout from '../layouts/Layout.astro'
-import { SITE_WORKS, SOCIAL_LINKS } from '@/lib/siteMetadata'
+import { AUTHOR_JOB_TITLE, AUTHOR_NAME, SITE_WORKS, SOCIAL_LINKS, articlePath } from '@/lib/siteMetadata'
 import { formatDateEditorial } from '@/lib/utils'
 
 // Accept: text/markdown 配信（middleware）を有効にするため SSR 化。
@@ -19,7 +19,8 @@ const recentArticles = articleEntries
   .slice(0, 3)
 ---
 
-<Layout siteRoot canonicalPath="/" ogType="website">
+<Layout
+  title={`${AUTHOR_NAME} | ${AUTHOR_JOB_TITLE}`} siteRoot canonicalPath="/" ogType="website">
   <JsonLdScript data={createWebsiteSchema()} />
   <section class="mb-10 text-base text-ink-body leading-relaxed">
     <p class="mb-4">
@@ -67,7 +68,7 @@ const recentArticles = articleEntries
           {recentArticles.map((entry) => (
             <a
               class="article-item group block w-full py-2.5 transition-[opacity,filter] duration-300"
-              href={`/article/${entry.id}`}
+              href={articlePath(entry.id)}
             >
               <div class="flex items-center gap-3 not-italic">
                 <span class="flex min-w-0 items-baseline gap-2">
