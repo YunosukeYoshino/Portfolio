@@ -95,7 +95,7 @@ const eyecatchSrc = article.eyecatch
             {article.category.name} · <time datetime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
           </p>
 
-          <h1 class="text-3xl sm:text-4xl lg:text-[40px] font-serif text-ink leading-[1.22] tracking-tight text-balance mb-8 font-normal">
+          <h1 class="text-2xl sm:text-4xl lg:text-[40px] font-serif text-ink leading-[1.22] tracking-tight text-balance mb-8 font-normal">
             {splitTitlePhrases(article.title).map((phrase) => (
               <Fragment>
                 {phrase.spaceBefore && ' '}
