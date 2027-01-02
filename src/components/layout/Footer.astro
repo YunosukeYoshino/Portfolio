@@ -1,6 +1,6 @@
 ---
 import { RSS_PATH } from '@/lib/article/rss'
-import { AUTHOR_NAME, SOCIAL_LINKS } from '@/lib/siteMetadata'
+import { AUTHOR_NAME, SOCIAL_LINKS, articleListPath } from '@/lib/siteMetadata'
 import { getCurrentYear } from '@/lib/utils'
 
 const currentYear = getCurrentYear()
@@ -43,10 +43,10 @@ const elsewhereLinks = [
   <h2 id="footer-index" class="label-mono mb-5">Index</h2>
   <nav aria-labelledby="footer-index" class="mb-10 flex flex-wrap gap-x-[22px] gap-y-3">
     <a class="lnk" href="/">Home</a>
-    <a class="lnk" href="/about">About</a>
-    <a class="lnk" href="/article/page/1">Writing</a>
-    <a class="lnk" href="/contact">Contact</a>
-    <a class="lnk" href="/privacy-policy">Privacy</a>
+    <a class="lnk" href="/about/">About</a>
+    <a class="lnk" href={articleListPath(1)}>Writing</a>
+    <a class="lnk" href="/contact/">Contact</a>
+    <a class="lnk" href="/privacy-policy/">Privacy</a>
   </nav>
 
   <p class="meta-mono text-ink-faint">© {currentYear} {AUTHOR_NAME}</p>

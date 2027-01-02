@@ -1,5 +1,6 @@
 import { defineMiddleware } from 'astro:middleware'
 
+import { articlePath } from '@/lib/siteMetadata'
 import { getArticleMarkdown } from '@/lib/server/markdown/article'
 import { homeMarkdown } from '@/lib/server/markdown/home'
 
@@ -16,6 +17,10 @@ const SECURITY_HEADERS: ReadonlyArray<readonly [string, string]> = [
   ['Referrer-Policy', 'strict-origin-when-cross-origin'],
   ['Permissions-Policy', 'camera=(), microphone=(), geolocation=()'],
   ['Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload'],
+  [
+    'Content-Security-Policy',
+    "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'",
+  ],
 ]
 
 // microCMS コンテンツ ID の許可文字集合。予約パス "page" (/article/page/[page]) も除外する。
@@ -112,6 +117,15 @@ export const onRequest = defineMiddleware(async (context, next) => {
         applySecurityHeaders(response.headers)
         return response
       }
+    }
+  }
+
+  const unslashedArticle = url.pathname.match(/^\/article\/([^/]+)$/)
+  if ((request.method === 'GET' || request.method === 'HEAD') && unslashedArticle) {
+    const slug = parseArticleSlug(unslashedArticle[1])
+    if (slug) {
+      const location = `${articlePath(slug)}${url.search}`
+      return new Response(null, { status: 301, headers: { Location: location } })
     }
   }
 

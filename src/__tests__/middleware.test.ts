@@ -66,9 +66,19 @@ describe('middleware の Vary / Cache-Control 付与', () => {
     expect(getArticleMarkdownMock).not.toHaveBeenCalled()
   })
 
+  it('末尾スラッシュなしの記事 URL は正規 URL へ 301 する', async () => {
+    const response: Response = await invoke(
+      contextFor('/article/no-markdown', { accept: 'text/html' }),
+      async () => new Response('unused')
+    )
+
+    expect(response.status).toBe(301)
+    expect(response.headers.get('location')).toMatch(/\/article\/no-markdown\/$/)
+  })
+
   it('markdown を持たない記事は HTML 応答にフォールバックする', async () => {
     const response: Response = await invoke(
-      contextFor('/article/no-markdown', { accept: 'text/markdown' }),
+      contextFor('/article/no-markdown/', { accept: 'text/markdown' }),
       async () =>
         new Response('<!doctype html>', { headers: { 'Content-Type': 'text/html; charset=utf-8' } })
     )

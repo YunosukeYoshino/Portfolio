@@ -17,7 +17,7 @@ Driving AI-agentic coding and workflow automation with Claude Code, Codex, GrokB
 - **GitHub**: ${SOCIAL_LINKS.github}
 - **LinkedIn**: ${SOCIAL_LINKS.linkedin}
 - **Email**: ${SOCIAL_LINKS.email}
-- **Contact**: [Contact form](${SITE_URL}/contact)
+- **Contact**: [Contact form](${SITE_URL}/contact/)
 
 ## Work
 
@@ -36,7 +36,7 @@ ${workItemsMarkdown}
 ## Articles
 
 Blog articles written by ${AUTHOR_NAME} are published on this site and fetched from microCMS.
-Browse all articles at [${SITE_URL.replace('https://', '')}/article/page/1](${SITE_URL}/article/page/1).
+Browse all articles at [${SITE_URL.replace('https://', '')}/article/page/1/](${SITE_URL}/article/page/1/).
 
 ## API & Discovery
 

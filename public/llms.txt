@@ -14,8 +14,8 @@
 - Build & Tools: Vite, Bun, Git/GitHub
 
 ## Key Pages
-- [About Page](https://yunosukeyoshino.com/about): Career background, expertise, and FAQ.
-- [Articles / Writing](https://yunosukeyoshino.com/article): Technical posts on web development, AI apps, and automated workflows.
+- [About Page](https://yunosukeyoshino.com/about/): Career background, expertise, and FAQ.
+- [Articles / Writing](https://yunosukeyoshino.com/article/page/1/): Technical posts on web development, AI apps, and automated workflows.
 - [GitHub Profile](https://github.com/YunosukeYoshino): Open source projects and repositories.
 
 ## Contact & Links

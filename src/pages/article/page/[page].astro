@@ -12,11 +12,15 @@ import {
   microcmsArticleSourceAdapter,
 } from '@/lib/article/feed'
 import {
+  ARTICLES_PER_PAGE,
   AUTHOR_NAME,
+  articleListPath,
+  articlePath,
   WRITING_DESCRIPTION,
   WRITING_TAGLINE,
   toCanonicalUrl,
 } from '@/lib/siteMetadata'
+import { getTotalPages } from '@/lib/pagination'
 import { formatDateEditorial } from '@/lib/utils'
 
 interface PageProps {
@@ -27,7 +31,6 @@ interface PageProps {
 }
 
 export const getStaticPaths = (async () => {
-  const PER_PAGE = 12
   const entries = await getCollection('articles')
   const articles = buildArticleFeed([
     {
@@ -35,11 +38,11 @@ export const getStaticPaths = (async () => {
       items: entries.map((entry) => entry.data),
     },
   ])
-  const totalPages = Math.max(1, Math.ceil(articles.length / PER_PAGE))
+  const totalPages = getTotalPages(articles.length, ARTICLES_PER_PAGE)
 
   return Array.from({ length: totalPages }, (_, index) => {
     const currentPage = index + 1
-    const page = getArticleFeedPage(articles, currentPage, PER_PAGE)
+    const page = getArticleFeedPage(articles, currentPage, ARTICLES_PER_PAGE)
     return {
       params: { page: String(currentPage) },
       props: {
@@ -59,20 +62,18 @@ const pageTitle =
     ? `Writing | ${AUTHOR_NAME}`
     : `Writing — Page ${currentPage} | ${AUTHOR_NAME}`
 const description = WRITING_DESCRIPTION
-const getPageHref = (page: number) => `/article/page/${page}`
 
 const blogSchema = createBlogSchema()
 const breadcrumbSchema = createBreadcrumbSchema([
   { name: 'ホーム', url: toCanonicalUrl('/') },
-  { name: 'Writing', url: toCanonicalUrl(`/article/page/${currentPage}`) },
+  { name: 'Writing', url: toCanonicalUrl(articleListPath(currentPage)) },
 ])
 ---
 
 <Layout
   title={pageTitle}
   description={description}
-  robots={currentPage > 1 ? 'noindex, follow' : undefined}
-  canonicalPath={`/article/page/${currentPage}`}
+  canonicalPath={articleListPath(currentPage)}
   ogType="website"
 >
   <JsonLdScript data={blogSchema} />
@@ -90,7 +91,7 @@ const breadcrumbSchema = createBreadcrumbSchema([
         <div class="mb-12 flex flex-col article-list">
           {items.map((item) => {
             const isInternal = !item.externalUrl
-            const href = item.externalUrl ?? `/article/${item.id}`
+            const href = item.externalUrl ?? articlePath(item.id)
             return (
               <a
                 class="article-item group block w-full py-2.5 transition-[opacity,filter] duration-300"
@@ -102,7 +103,7 @@ const breadcrumbSchema = createBreadcrumbSchema([
                     <span class="truncate text-base font-serif italic text-ink-body group-hover:text-ink transition-colors duration-150">
                       {item.title}
                     </span>
-                    <span class="shrink-0 whitespace-nowrap text-xs text-ink-soft opacity-75">— {item.category.name}</span>
+                    <span class="shrink-0 whitespace-nowrap text-xs text-ink-soft ">— {item.category.name}</span>
                   </span>
                   <div class="flex-1 min-w-[12px] self-end mb-1.5">
                     <div class="w-full h-[1px] opacity-25 group-hover:opacity-60 transition-opacity duration-150 dotted-line" />
@@ -125,7 +126,7 @@ const breadcrumbSchema = createBreadcrumbSchema([
           currentPage={currentPage}
           totalPages={totalPages}
           ariaLabel="ページネーション"
-          getPageHref={getPageHref}
+          getPageHref={articleListPath}
         />
       )
     }

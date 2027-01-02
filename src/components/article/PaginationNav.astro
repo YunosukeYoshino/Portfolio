@@ -14,8 +14,9 @@ const model = buildPaginationModel({ currentPage, totalPages })
 
 const activeClass = 'text-ink underline underline-offset-4'
 const inactiveClass = 'text-ink-label hover:text-ink'
-const baseClass = 'font-mono text-[13px] transition-colors'
-const navClass = 'font-mono text-[13px] text-ink-label transition-colors hover:text-ink'
+const targetClass = 'inline-flex min-h-8 min-w-8 items-center justify-center'
+const baseClass = `${targetClass} font-mono text-[13px] transition-colors`
+const navClass = `${baseClass} text-ink-label hover:text-ink`
 ---
 
 <nav class="flex items-center justify-center gap-4 pt-10" aria-label={ariaLabel}>
