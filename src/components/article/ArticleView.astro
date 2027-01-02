@@ -107,9 +107,16 @@ const eyecatchSources = article.eyecatch
 
         <header class="mb-12 text-left">
           <p class="text-sm font-sans text-ink-label mb-3">
-            {article.category.name} · <time datetime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
+            {article.category.name} · <time class="whitespace-nowrap" datetime={article.publishedAt}>
+              {formatDate(article.publishedAt)}
+            </time>
             {updatedOn && (
-              <Fragment> · 更新 <time datetime={article.revisedAt}>{updatedOn}</time></Fragment>
+              <Fragment>
+                {' · '}
+                <span class="whitespace-nowrap">
+                  更新 <time datetime={article.revisedAt}>{updatedOn}</time>
+                </span>
+              </Fragment>
             )}
             {' · '}<a class="lnk" href="/about/" rel="author">{AUTHOR_NAME}</a>
           </p>
