@@ -80,20 +80,15 @@ const eyecatchSources = article.eyecatch
   <JsonLdScript data={articleSchema} />
   <JsonLdScript data={breadcrumbSchema} />
 
-  {/* 左側固定デスクトップナビゲーション */}
   <ArticleSidebar backUrl={articleListPath(1)} backLabel="Writing" />
 
-  {/* 右側固定デスクトップ目次 */}
   <ArticleToc headings={headings} variant="desktop" />
 
   <div class="relative w-full min-h-screen">
-    {/* 背景ドットグリッド */}
     <div aria-hidden="true" class="paper-grid-background"></div>
 
-    {/* メイン記事コンテナ (Sue Park 風のペーパーカードレイアウト) */}
     <article class="relative z-10 w-full pt-6 sm:pt-10 md:pt-14 pb-20">
       <div class="max-w-[720px] mx-auto">
-        {/* モバイル用パンくずナビ */}
         <nav
           aria-label="パンくずリスト"
           class="meta-mono mb-8 flex min-[1280px]:hidden items-center gap-2 text-xs text-ink-faint"
@@ -144,16 +139,13 @@ const eyecatchSources = article.eyecatch
           }
         </header>
 
-        {/* モバイル・タブレット用 折りたたみ目次 */}
         <ArticleToc headings={headings} variant="mobile" />
 
-        {/* 記事本文 */}
         <div
           class="prose prose-base text-ink-body leading-relaxed max-w-[720px] mx-auto prose-headings:font-serif prose-a:font-medium prose-a:underline prose-a:underline-offset-4 prose-a:decoration-rule-strong hover:prose-a:decoration-ink"
           set:html={renderedContent}
         />
 
-        {/* 記事フッター＆前後ナビゲーション */}
         <footer class="mt-16 pt-8 border-t border-rule/60">
           <div class="flex justify-between items-start gap-8">
             <div class="flex-1 text-left">
