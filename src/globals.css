@@ -301,6 +301,40 @@ html:active-view-transition-type(header-offscreen)::view-transition-new(site-hea
     --tw-prose-captions: var(--color-ink-label);
     --tw-prose-th-borders: var(--color-rule-strong);
     --tw-prose-td-borders: var(--color-rule);
+    overflow-wrap: break-word;
+  }
+
+  .prose .bare-url {
+    word-break: break-all;
+  }
+
+  .prose .table-scroll {
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to left, transparent, #000 var(--table-fade));
+    animation: table-fade linear;
+    animation-timeline: scroll(self inline);
+  }
+
+  .prose .table-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  @property --table-fade {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+  }
+
+  @keyframes table-fade {
+    0%,
+    85% {
+      --table-fade: 40px;
+    }
+
+    100% {
+      --table-fade: 0px;
+    }
   }
 
   .prose a {

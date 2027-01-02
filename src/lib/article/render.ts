@@ -41,7 +41,20 @@ export async function renderArticleContent(content: string): Promise<string> {
  * ビルド時（サーバー）に文字列置換で完結させることで React island 不要にする。
  */
 function applyClientPostProcessing(html: string): RenderedArticle {
-  return transformArticleHeadings(addTldrCallout(addExternalLinkAttrs(html)))
+  return transformArticleHeadings(
+    addTldrCallout(addExternalLinkAttrs(markBareUrls(wrapTables(html))))
+  )
+}
+
+function wrapTables(html: string): string {
+  return html.replace(/<table\b[\s\S]*?<\/table>/g, '<div class="table-scroll">$&</div>')
+}
+
+function markBareUrls(html: string): string {
+  return html.replace(
+    /(<a\b[^>]*>)(https?:\/\/[^<\s]+)(<\/a>)/g,
+    '$1<span class="bare-url">$2</span>$3'
+  )
 }
 
 function decodeHeadingText(raw: string): string {
