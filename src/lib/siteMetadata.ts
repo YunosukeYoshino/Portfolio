@@ -42,6 +42,12 @@ export const SITE_WORKS = [
   },
 ] as const
 
+export const ARTICLES_PER_PAGE = 12
+
+export const articlePath = (id: string): string => `/article/${encodeURIComponent(id)}/`
+
+export const articleListPath = (page: number): string => `/article/page/${page}/`
+
 export function toCanonicalUrl(path: string): string {
   const normalizedPath = path.startsWith('/') ? path : `/${path}`
   const pathname = normalizedPath.endsWith('/') ? normalizedPath : `${normalizedPath}/`

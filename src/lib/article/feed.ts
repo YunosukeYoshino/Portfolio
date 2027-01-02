@@ -1,4 +1,5 @@
 import type { Blog } from '@/domain/entities/blog'
+import { getTotalPages } from '@/lib/pagination'
 import type { ArticleFeedItem, ArticleSource } from '@/types'
 
 export interface ArticleSourceAdapter<TSourceItem> {
@@ -46,7 +47,7 @@ export function getArticleFeedPage(
   perPage: number
 ): ArticleFeedPage {
   const totalCount = articles.length
-  const totalPages = Math.max(1, Math.ceil(totalCount / perPage))
+  const totalPages = getTotalPages(totalCount, perPage)
   const offset = (currentPage - 1) * perPage
 
   return {

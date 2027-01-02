@@ -43,3 +43,7 @@ export function buildPaginationModel({
     hasTrailingEllipsis: end < safeTotalPages - 1,
   }
 }
+
+export function getTotalPages(totalCount: number, perPage: number): number {
+  return Math.max(1, Math.ceil(totalCount / perPage))
+}

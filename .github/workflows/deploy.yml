@@ -32,6 +32,7 @@ jobs:
         with:
           # 以降の依存インストール / ビルドに認証情報を残さない
           persist-credentials: false
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0

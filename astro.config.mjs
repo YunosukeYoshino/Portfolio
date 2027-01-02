@@ -4,6 +4,7 @@ import react from '@astrojs/react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'astro/config'
 import { loadEnv } from 'vite'
+import { readPageDates } from './scripts/page-dates.ts'
 import { SITE_URL } from './src/lib/siteMetadata.ts'
 
 // Content Layer loader (src/content.config.ts) が process.env 経由で
@@ -26,9 +27,10 @@ export default defineConfig({
   integrations: [react()],
   // /article は最新記事一覧（1 ページ目）へ統一。
   redirects: {
-    '/article': '/article/page/1',
+    '/article': '/article/page/1/',
   },
   vite: {
     plugins: [tailwindcss()],
+    define: { 'import.meta.env.PAGE_DATES': JSON.stringify(JSON.stringify(readPageDates())) },
   },
 })
