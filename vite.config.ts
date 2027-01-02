@@ -22,7 +22,15 @@ export default defineConfig({
     arrowParens: 'always',
     bracketSameLine: false,
     bracketSpacing: true,
-    ignorePatterns: ['**/*.md', '**/*.mdx', '**/*.yml', '**/*.yaml', '**/*.toml'],
+    ignorePatterns: [
+      '**/*.md',
+      '**/*.mdx',
+      '**/*.yml',
+      '**/*.yaml',
+      '**/*.toml',
+      '**/*.astro',
+      '**/*.html',
+    ],
   },
   lint: {
     plugins: ['typescript', 'unicorn', 'oxc', 'react', 'jsx-a11y', 'import'],
