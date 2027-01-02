@@ -1,0 +1,12 @@
+---
+import { articleListPath } from '@/lib/siteMetadata'
+---
+
+<section class="mb-[var(--sectiongap)]">
+  <h1 class="label-mono mb-5">404 Not Found</h1>
+  <p class="mb-6 text-base text-ink-body">お探しのページは見つかりませんでした。移動または削除された可能性があります。</p>
+  <p class="flex flex-wrap gap-x-[22px] gap-y-3">
+    <a class="lnk" href="/">Home</a>
+    <a class="lnk" href={articleListPath(1)}>記事一覧</a>
+  </p>
+</section>

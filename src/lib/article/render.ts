@@ -1,3 +1,4 @@
+import { type ImageSizes, optimizeImages } from '@/lib/article/images'
 import { isExternalUrl } from '@/lib/link'
 import { highlightContentCore } from '@/lib/server/highlight'
 import { parseContentMarkdownCore } from '@/lib/server/markdown'
@@ -24,15 +25,21 @@ export interface RenderedArticle {
  * 出力は Astro 側で set:html で注入する。元実装（TanStack loader + CodeHighlight
  * クライアント後処理）と等価な結果を作る。
  */
-export async function renderArticleWithToc(content: string): Promise<RenderedArticle> {
+export async function renderArticleWithToc(
+  content: string,
+  imageSizes: ImageSizes = {}
+): Promise<RenderedArticle> {
   if (!content) return { html: '', headings: [] }
   const { html: parsed } = await parseContentMarkdownCore(content)
   const highlighted = await highlightContentCore(parsed)
-  return applyClientPostProcessing(highlighted)
+  return applyClientPostProcessing(optimizeImages(highlighted, imageSizes))
 }
 
-export async function renderArticleContent(content: string): Promise<string> {
-  const { html } = await renderArticleWithToc(content)
+export async function renderArticleContent(
+  content: string,
+  imageSizes: ImageSizes = {}
+): Promise<string> {
+  const { html } = await renderArticleWithToc(content, imageSizes)
   return html
 }
 
@@ -41,8 +48,22 @@ export async function renderArticleContent(content: string): Promise<string> {
  * ビルド時（サーバー）に文字列置換で完結させることで React island 不要にする。
  */
 function applyClientPostProcessing(html: string): RenderedArticle {
+  const normalized = convertMessageBlocks(normalizeHeadings(html))
   return transformArticleHeadings(
-    addTldrCallout(addExternalLinkAttrs(markBareUrls(wrapTables(html))))
+    addTldrCallout(addExternalLinkAttrs(markBareUrls(wrapTables(normalized))))
+  )
+}
+
+function normalizeHeadings(html: string): string {
+  return html
+    .replace(/<(\/?)h1\b/gi, '<$1h2')
+    .replace(/<h([2-6])\b[^>]*>(?:\s|&nbsp;|<br\s*\/?>)*<\/h\1>/gi, '')
+}
+
+function convertMessageBlocks(html: string): string {
+  return html.replace(
+    /<p>:::message(?:[ \t]+alert)?(?:<br>|\n|<\/p>\s*<p>)([\s\S]*?)(?:<br>|\n|<\/p>\s*<p>):::<\/p>/g,
+    '<aside class="message-callout"><p>$1</p></aside>'
   )
 }
 

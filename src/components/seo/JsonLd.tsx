@@ -6,17 +6,25 @@ import {
   SITE_URL,
   SOCIAL_LINKS,
   WRITING_DESCRIPTION,
+  articleListPath,
+  articlePath,
+  toArticleOgImageUrl,
   toCanonicalUrl,
 } from '@/lib/siteMetadata'
 
 // Structured data generators
+const createPersonReference = () => ({
+  '@type': 'Person',
+  '@id': `${toCanonicalUrl('/about/')}#person`,
+  name: AUTHOR_NAME,
+  url: toCanonicalUrl('/about/'),
+})
+
 export const createPersonSchema = () => ({
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: AUTHOR_NAME,
+  ...createPersonReference(),
   description:
     'フルスタックエンジニア。React、Astro、TypeScript、CloudflareによるWebアプリ開発と、Claude Code、Codex、GrokBot、T3 Code、Devin、MCPを用いたAIアプリ・ワークフロー自動化を専門としています。',
-  url: SITE_URL,
   sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin, SOCIAL_LINKS.twitter],
   jobTitle: AUTHOR_JOB_TITLE,
   worksFor: {
@@ -73,8 +81,8 @@ export const createWebsiteSchema = () => ({
   url: SITE_URL,
   description: DEFAULT_SITE_DESCRIPTION,
   inLanguage: 'ja-JP',
-  author: createPersonSchema(),
-  publisher: createPersonSchema(),
+  author: createPersonReference(),
+  publisher: createPersonReference(),
 })
 
 export const createBlogSchema = () => ({
@@ -82,10 +90,10 @@ export const createBlogSchema = () => ({
   '@type': 'Blog',
   name: `${AUTHOR_NAME}の技術ブログ`,
   description: WRITING_DESCRIPTION,
-  url: toCanonicalUrl('/article'),
+  url: toCanonicalUrl(articleListPath(1)),
   inLanguage: 'ja-JP',
-  author: createPersonSchema(),
-  publisher: createPersonSchema(),
+  author: createPersonReference(),
+  publisher: createPersonReference(),
 })
 
 export const createBreadcrumbSchema = (items: Array<{ name: string; url: string }>) => ({
@@ -103,50 +111,27 @@ export const createArticleSchema = (
   article: {
     id: string
     title: string
-    content: string
     publishedAt: string
-    updatedAt: string
-    eyecatch?: {
-      url: string
-      alt?: string
-    }
-    category?: {
-      name: string
-    }
+    revisedAt: string
+    eyecatch?: { url: string }
+    category?: { name: string }
   },
-  seoOverrides?: {
-    readonly seoTitle?: string
-    readonly seoDescription?: string
+  description: string
+) => {
+  const url = toCanonicalUrl(articlePath(article.id))
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: article.title,
+    description,
+    url,
+    datePublished: article.publishedAt,
+    dateModified: article.revisedAt,
+    inLanguage: 'ja-JP',
+    author: createPersonReference(),
+    publisher: createPersonReference(),
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    image: [toArticleOgImageUrl(article.id), ...(article.eyecatch ? [article.eyecatch.url] : [])],
+    ...(article.category && { articleSection: article.category.name }),
   }
-) => ({
-  '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: seoOverrides?.seoTitle ?? article.title,
-  description:
-    seoOverrides?.seoDescription ?? article.content.replace(/<[^>]*>/g, '').substring(0, 160),
-  url: toCanonicalUrl(`/article/${article.id}`),
-  datePublished: article.publishedAt,
-  dateModified: article.updatedAt,
-  inLanguage: 'ja-JP',
-  author: createPersonSchema(),
-  publisher: createPersonSchema(),
-  mainEntityOfPage: {
-    '@type': 'WebPage',
-    '@id': toCanonicalUrl(`/article/${article.id}`),
-  },
-  ...(article.eyecatch && {
-    image: {
-      '@type': 'ImageObject',
-      url: article.eyecatch.url,
-      alt: article.eyecatch.alt || article.title,
-    },
-  }),
-  ...(article.category && {
-    about: {
-      '@type': 'Thing',
-      name: article.category.name,
-    },
-  }),
-  articleSection: 'テクノロジー',
-  wordCount: article.content.replace(/<[^>]*>/g, '').length,
-})
+}

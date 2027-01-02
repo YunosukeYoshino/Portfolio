@@ -16,7 +16,10 @@ const articlePageSource = readFileSync(
   resolve(repoRoot, 'src/pages/article/page/[page].astro'),
   'utf8'
 )
-const slugSource = readFileSync(resolve(repoRoot, 'src/pages/article/[slug].astro'), 'utf8')
+const slugSource = readFileSync(
+  resolve(repoRoot, 'src/components/article/ArticleView.astro'),
+  'utf8'
+)
 const contactFormSource = readFileSync(
   resolve(repoRoot, 'src/components/forms/ContactForm.tsx'),
   'utf8'

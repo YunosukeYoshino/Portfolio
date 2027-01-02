@@ -5,6 +5,8 @@
  * CLIスクリプト (scripts/seo-optimize.ts) で生成されたキャッシュを参照
  */
 
+import { toExcerpt } from '@/lib/article/excerpt'
+
 interface SeoEntry {
   readonly seoTitle: string
   readonly seoDescription: string
@@ -78,15 +80,5 @@ export function getSeoDescription(articleId: string, fallbackContent: string): s
 
   if (metadata?.seoDescription) return metadata.seoDescription
 
-  return fallbackContent
-    .replace(/<[^>]*>/g, '')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&amp;/g, '&')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, 160)
+  return toExcerpt(fallbackContent)
 }

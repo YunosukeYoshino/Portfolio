@@ -17,7 +17,7 @@
 
   --font-sans:
     'Inter', -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif;
-  --font-serif: 'Crimson Pro', Garamond, Georgia, serif;
+  --font-serif: 'Crimson Pro Variable', Garamond, Georgia, serif;
   --font-mono: 'JetBrains Mono', 'Monaco', 'Menlo', monospace;
 }
 
@@ -258,6 +258,15 @@ html:active-view-transition-type(header-offscreen)::view-transition-new(site-hea
   .lnk {
     border-bottom: 1px solid var(--color-rule-strong);
     transition: border-color 0.2s;
+  }
+
+  footer .lnk {
+    padding-block: 4px;
+  }
+
+  .message-callout {
+    border-left: 2px solid var(--color-rule-strong);
+    padding-left: 1em;
   }
 
   .lnk:hover {

@@ -1,6 +1,7 @@
 import { defineCollection, z } from 'astro:content'
 
 import { createMockBlog } from '@/infrastructure/microcms/mock'
+import { fetchImageSizes } from './lib/article/images'
 import { fetchAllArticles } from './lib/article/fetch'
 
 /** ローカル開発用のサンプル記事 ID。プレースホルダー credentials のときだけ使う。 */
@@ -33,11 +34,11 @@ const articles = defineCollection({
       }))
     }
 
-    // eslint-disable-next-line no-map-spread -- readability over micro-optimization
-    return blogs.map((blog) => ({
-      ...blog,
-      id: blog.id,
-    }))
+    return Promise.all(
+      blogs.map(async (blog) =>
+        Object.assign(blog, { imageSizes: await fetchImageSizes([blog.content]) })
+      )
+    )
   },
   schema: z.object({
     id: z.string(),
@@ -47,6 +48,7 @@ const articles = defineCollection({
     revisedAt: z.string(),
     title: z.string(),
     content: z.string(),
+    imageSizes: z.record(z.string(), z.object({ width: z.number(), height: z.number() })),
     category: z.object({
       id: z.string(),
       name: z.string(),

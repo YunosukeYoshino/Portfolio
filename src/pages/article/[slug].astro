@@ -1,200 +1,23 @@
 ---
-import { getCollection, getEntry } from 'astro:content'
-import ArticleCta from '@/components/article/ArticleCta.astro'
-import ArticleSidebar from '@/components/article/ArticleSidebar.astro'
-import ArticleToc from '@/components/article/ArticleToc.astro'
-import JsonLdScript from '@/components/seo/JsonLdScript.astro'
-import { createArticleSchema, createBreadcrumbSchema } from '@/components/seo/JsonLd'
+import { getEntry } from 'astro:content'
+import ArticleView from '@/components/article/ArticleView.astro'
+import NotFound from '@/components/NotFound.astro'
 import Layout from '@/layouts/Layout.astro'
-import { renderArticleWithToc } from '@/lib/article/render'
-import { splitTitlePhrases } from '@/lib/article/title'
-import { getSeoDescription, getSeoTitle } from '@/lib/seoMetadata'
-import { toArticleOgImageUrl, toCanonicalUrl } from '@/lib/siteMetadata'
-import { formatDate } from '@/lib/utils'
 
 // Accept: text/markdown 配信（middleware）を有効にするため SSR 化。
 export const prerender = false
 
 const { slug } = Astro.params
-if (!slug) {
-  return new Response('Not Found', { status: 404 })
-}
-
-const entry = await getEntry('articles', slug)
-if (!entry) {
-  return new Response('Not Found', { status: 404 })
-}
-
-const article = entry.data
-const { html: renderedContent, headings } = await renderArticleWithToc(article.content)
-const seoTitle = getSeoTitle(slug, article.title)
-const description = getSeoDescription(slug, article.content)
-const articleSchema = createArticleSchema(
-  { ...article, id: slug },
-  { seoTitle, seoDescription: description }
-)
-const breadcrumbSchema = createBreadcrumbSchema([
-  { name: 'ホーム', url: toCanonicalUrl('/') },
-  { name: '記事一覧', url: toCanonicalUrl('/article/page/1') },
-  { name: article.title, url: toCanonicalUrl(`/article/${slug}`) },
-])
-
-const allArticles = await getCollection('articles')
-const sortedArticles = allArticles.toSorted(
-  (a, b) => new Date(b.data.publishedAt).getTime() - new Date(a.data.publishedAt).getTime()
-)
-const currentIndex = sortedArticles.findIndex((item) => item.id === slug)
-const nextArticle = currentIndex > 0 ? sortedArticles[currentIndex - 1] : null
-const prevArticle =
-  currentIndex >= 0 && currentIndex < sortedArticles.length - 1
-    ? sortedArticles[currentIndex + 1]
-    : null
-
-const eyecatchSrc = article.eyecatch
-  ? `${article.eyecatch.url}${article.eyecatch.url.includes('?') ? '&' : '?'}w=1200&fm=webp`
-  : null
+const entry = slug ? await getEntry('articles', slug) : undefined
+if (!entry) Astro.response.status = 404
 ---
 
-<Layout
-  title={`${seoTitle} | Yunosuke Yoshino`}
-  description={description}
-  canonicalPath={`/article/${slug}`}
-  ogType="article"
-  image={toArticleOgImageUrl(slug)}
->
-  <JsonLdScript data={articleSchema} />
-  <JsonLdScript data={breadcrumbSchema} />
-
-  {/* 左側固定デスクトップナビゲーション */}
-  <ArticleSidebar backUrl="/article/page/1" backLabel="Writing" />
-
-  {/* 右側固定デスクトップ目次 */}
-  <ArticleToc headings={headings} variant="desktop" />
-
-  <div class="relative w-full min-h-screen">
-    {/* 背景ドットグリッド */}
-    <div aria-hidden="true" class="paper-grid-background"></div>
-
-    {/* メイン記事コンテナ (Sue Park 風のペーパーカードレイアウト) */}
-    <article class="relative z-10 w-full pt-6 sm:pt-10 md:pt-14 pb-20">
-      <div class="max-w-[720px] mx-auto">
-        {/* モバイル用パンくずナビ */}
-        <nav
-          aria-label="パンくずリスト"
-          class="meta-mono mb-8 flex min-[1280px]:hidden items-center gap-2 text-xs text-ink-faint"
-        >
-          <a class="shrink-0 transition-colors hover:text-ink" href="/">Home</a>
-          <span aria-hidden="true" class="shrink-0 opacity-40">/</span>
-          <a class="shrink-0 transition-colors hover:text-ink" href="/article/page/1">Writing</a>
-          <span aria-hidden="true" class="shrink-0 opacity-40">/</span>
-          <span class="min-w-0 flex-1 truncate text-ink">{article.title}</span>
-        </nav>
-
-        <header class="mb-12 text-left">
-          <p class="text-sm font-sans text-ink-label mb-3">
-            {article.category.name} · <time datetime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
-          </p>
-
-          <h1 class="text-2xl sm:text-4xl lg:text-[40px] font-serif text-ink leading-[1.22] tracking-tight text-balance mb-8 font-normal">
-            {splitTitlePhrases(article.title).map((phrase) => (
-              <Fragment>
-                {phrase.spaceBefore && ' '}
-                <span class="inline-block">{phrase.text}</span>
-              </Fragment>
-            ))}
-          </h1>
-
-          {
-            article.eyecatch && eyecatchSrc && (
-              <img
-                src={eyecatchSrc}
-                alt={article.eyecatch.alt || article.title}
-                width={1200}
-                height={675}
-                class="mt-6 aspect-video w-full object-cover rounded-md border border-rule/40"
-              />
-            )
-          }
-        </header>
-
-        {/* モバイル・タブレット用 折りたたみ目次 */}
-        <ArticleToc headings={headings} variant="mobile" />
-
-        {/* 記事本文 */}
-        <div
-          class="prose prose-base text-ink-body leading-relaxed max-w-[720px] mx-auto prose-headings:font-serif prose-a:font-medium prose-a:underline prose-a:underline-offset-4 prose-a:decoration-rule-strong hover:prose-a:decoration-ink"
-          set:html={renderedContent}
-        />
-
-        {/* 記事フッター＆前後ナビゲーション */}
-        <footer class="mt-16 pt-8 border-t border-rule/60">
-          <div class="flex justify-between items-start gap-8">
-            <div class="flex-1 text-left">
-              {prevArticle && (
-                <a
-                  class="group inline-flex flex-col no-underline"
-                  href={`/article/${prevArticle.id}`}
-                >
-                  <span class="text-xs font-sans text-ink-label mb-1.5 flex items-center gap-1.5 group-hover:text-ink transition-colors">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      class="size-3.5 transition-transform duration-150 group-hover:-translate-x-1"
-                    >
-                      <path d="M19 12H5"></path>
-                      <path d="m12 19-7-7 7-7"></path>
-                    </svg>
-                    Previous
-                  </span>
-                  <span class="font-serif text-sm sm:text-base text-ink font-normal leading-snug group-hover:text-amber-800 dark:group-hover:text-amber-400 transition-colors">
-                    {prevArticle.data.title}
-                  </span>
-                </a>
-              )}
-            </div>
-
-            <div class="flex-1 text-right">
-              {nextArticle && (
-                <a
-                  class="group inline-flex flex-col items-end no-underline"
-                  href={`/article/${nextArticle.id}`}
-                >
-                  <span class="text-xs font-sans text-ink-label mb-1.5 flex items-center gap-1.5 group-hover:text-ink transition-colors">
-                    Next
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      class="size-3.5 transition-transform duration-150 group-hover:translate-x-1"
-                    >
-                      <path d="M5 12h14"></path>
-                      <path d="m12 5 7 7-7 7"></path>
-                    </svg>
-                  </span>
-                  <span class="font-serif text-sm sm:text-base text-ink font-normal leading-snug group-hover:text-amber-800 dark:group-hover:text-amber-400 transition-colors">
-                    {nextArticle.data.title}
-                  </span>
-                </a>
-              )}
-            </div>
-          </div>
-        </footer>
-
-        <ArticleCta />
-      </div>
-    </article>
-  </div>
-</Layout>
+{
+  entry ? (
+    <ArticleView entry={entry} />
+  ) : (
+    <Layout title="ページが見つかりません | Yunosuke Yoshino" robots="noindex, follow">
+      <NotFound />
+    </Layout>
+  )
+}
