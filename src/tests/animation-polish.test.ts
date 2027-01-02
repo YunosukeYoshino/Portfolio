@@ -36,9 +36,10 @@ describe('back-to-top scroll respects prefers-reduced-motion (#111)', () => {
     expect(reducedMotionIndex).toBeLessThan(scrollToIndex)
   })
 
-  it('back-to-top button only transitions opacity and filter, not all properties', () => {
+  it('back-to-top button fades with opacity only, without blur', () => {
     expect(articleSidebarSource).not.toContain('transition-all')
-    expect(articleSidebarSource).toMatch(/transition-\[opacity,filter\]/)
+    expect(articleSidebarSource).toContain('transition-opacity')
+    expect(articleSidebarSource).not.toContain('blur')
   })
 })
 
@@ -75,11 +76,10 @@ describe('list-item wrapper transition scoped to opacity/filter (#111)', () => {
   })
 })
 
-describe('prev/next nav arrow timing matches the sibling title (#111)', () => {
-  it('uses duration-150 instead of duration-300 on the nav arrow icons', () => {
-    expect(slugSource).not.toContain('transition-transform duration-300')
-    const arrowMatches = slugSource.match(/transition-transform duration-150/g) ?? []
-    expect(arrowMatches.length).toBe(2)
+describe('prev/next nav arrows stay still', () => {
+  it('does not slide the arrow icons on hover', () => {
+    expect(slugSource).not.toMatch(/group-hover:-?translate-/)
+    expect(slugSource).not.toContain('transition-transform')
   })
 })
 
