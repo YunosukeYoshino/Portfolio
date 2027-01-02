@@ -29,7 +29,7 @@ const hasToc = headings.length >= 2
                 <a
                   href={`#${heading.id}`}
                   class:list={[
-                    'block py-1 -ml-px border-l-2 border-transparent text-ink-faint hover:text-ink transition-colors duration-150 leading-snug',
+                    'block py-1 -ml-px border-l-2 border-transparent text-ink-faint hover:text-ink transition-colors duration-150 leading-snug focus-visible:-outline-offset-2',
                     heading.level === 2 ? 'pl-3.5 text-[13px]' : 'pl-6 text-[12px]',
                   ]}
                 >
@@ -46,8 +46,8 @@ const hasToc = headings.length >= 2
 
 {
   hasToc && variant === 'mobile' && (
-    <details class="toc-disclosure min-[1280px]:hidden mb-10 border-y border-rule py-3.5">
-      <summary class="toc-summary flex items-center gap-2 list-none cursor-pointer select-none">
+    <details class="toc-disclosure min-[1280px]:hidden mb-10 border-y border-rule">
+      <summary class="toc-summary flex items-center gap-2 py-3.5 list-none cursor-pointer select-none">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="14"
@@ -66,14 +66,14 @@ const hasToc = headings.length >= 2
         <span class="label-mono text-ink-label">Contents</span>
         <span class="font-mono text-[11px] text-ink-faint">({headings.length})</span>
       </summary>
-      <nav aria-label="記事の目次" class="pt-3.5 pb-1">
-        <ol class="ml-1.5 border-l border-rule space-y-1.5">
+      <nav aria-label="記事の目次" class="pb-4">
+        <ol class="ml-1.5 border-l border-rule">
           {headings.map((heading) => (
             <li>
               <a
                 href={`#${heading.id}`}
                 class:list={[
-                  'block py-0.5 text-ink-soft hover:text-ink transition-colors duration-150 leading-snug',
+                  'block py-1.5 text-ink-soft hover:text-ink transition-colors duration-150 leading-snug',
                   heading.level === 2 ? 'pl-3.5 text-sm font-medium' : 'pl-6 text-[13px]',
                 ]}
               >

@@ -37,7 +37,7 @@ type SubmitStatus =
   | { readonly type: null; readonly message: '' }
 
 const fieldClass =
-  'w-full border-b border-rule bg-transparent py-2.5 text-base text-ink transition-colors placeholder:text-ink-faint/60 focus:border-ink focus:outline-none aria-invalid:border-alert'
+  'w-full border-b border-rule-strong bg-transparent py-2.5 text-base text-ink transition-colors placeholder:text-ink-faint focus:border-ink focus:shadow-[inset_0_-1px_0_var(--color-ink)] focus:outline-hidden aria-invalid:border-alert aria-invalid:focus:shadow-[inset_0_-1px_0_var(--color-alert)]'
 const errorClass = 'mt-2 font-mono text-[12px] text-alert animate-fade-in'
 
 export default function ContactForm() {
@@ -95,6 +95,7 @@ export default function ContactForm() {
           {...register('name')}
           type="text"
           id="name"
+          autoComplete="name"
           required
           aria-invalid={!!errors.name}
           aria-describedby={errors.name ? 'name-error' : undefined}
@@ -116,6 +117,7 @@ export default function ContactForm() {
           {...register('email')}
           type="email"
           id="email"
+          autoComplete="email"
           required
           aria-invalid={!!errors.email}
           aria-describedby={errors.email ? 'email-error' : undefined}
@@ -137,6 +139,7 @@ export default function ContactForm() {
           {...register('company')}
           type="text"
           id="company"
+          autoComplete="organization"
           className={fieldClass}
           placeholder="株式会社Example"
         />
@@ -210,7 +213,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="border border-ink px-6 py-2.5 font-mono text-[13px] tracking-[0.08em] uppercase transition-colors hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:opacity-40"
+        className="border border-ink px-6 py-2.5 font-mono text-[13px] tracking-[0.08em] uppercase transition-colors enabled:hover:bg-ink enabled:hover:text-paper disabled:cursor-not-allowed disabled:opacity-40"
       >
         {isSubmitting ? 'Sending…' : 'Send message'}
       </button>

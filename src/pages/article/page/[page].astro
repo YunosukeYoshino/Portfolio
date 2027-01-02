@@ -94,18 +94,18 @@ const breadcrumbSchema = createBreadcrumbSchema([
             const href = item.externalUrl ?? articlePath(item.id)
             return (
               <a
-                class="article-item group block w-full py-2.5 transition-[opacity,filter] duration-300"
+                class="article-item group block w-full py-2.5 transition-[opacity,filter] duration-150"
                 href={href}
                 {...(!isInternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               >
-                <div class="flex items-center gap-3 not-italic">
-                  <span class="flex min-w-0 items-baseline gap-2">
-                    <span class="truncate text-base font-serif italic text-ink-body group-hover:text-ink transition-colors duration-150">
+                <div class="flex items-center gap-3 not-italic max-sm:items-baseline">
+                  <span class="flex min-w-0 items-baseline gap-2 max-sm:flex-1 max-sm:flex-col max-sm:gap-0">
+                    <span class="text-base max-sm:line-clamp-2 sm:truncate font-serif italic text-ink-body group-hover:text-ink transition-colors duration-150">
                       {item.title}
                     </span>
-                    <span class="shrink-0 whitespace-nowrap text-xs text-ink-soft ">— {item.category.name}</span>
+                    <span class="shrink-0 whitespace-nowrap text-xs text-ink-soft">— {item.category.name}</span>
                   </span>
-                  <div class="flex-1 min-w-[12px] self-end mb-1.5">
+                  <div class="flex-1 min-w-[12px] self-end mb-1.5 max-sm:hidden">
                     <div class="w-full h-[1px] opacity-25 group-hover:opacity-60 transition-opacity duration-150 dotted-line" />
                   </div>
                   <span class="meta-mono text-ink-faint group-hover:text-ink transition-colors duration-150 whitespace-nowrap">
@@ -140,8 +140,10 @@ const breadcrumbSchema = createBreadcrumbSchema([
     background-repeat: repeat-x;
     height: 1px;
   }
-  .article-list:hover .article-item:not(:hover) {
-    opacity: 0.45;
-    filter: blur(0.5px);
+  @media (hover: hover) {
+    .article-list:hover .article-item:not(:hover) {
+      opacity: 0.45;
+      filter: blur(0.5px);
+    }
   }
 </style>

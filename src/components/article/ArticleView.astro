@@ -93,9 +93,9 @@ const eyecatchSources = article.eyecatch
           aria-label="パンくずリスト"
           class="meta-mono mb-8 flex min-[1280px]:hidden items-center gap-2 text-xs text-ink-faint"
         >
-          <a class="shrink-0 transition-colors hover:text-ink" href="/">Home</a>
+          <a class="-my-2 shrink-0 py-2 transition-colors hover:text-ink" href="/">Home</a>
           <span aria-hidden="true" class="shrink-0 opacity-40">/</span>
-          <a class="shrink-0 transition-colors hover:text-ink" href={articleListPath(1)}>Writing</a>
+          <a class="-my-2 shrink-0 py-2 transition-colors hover:text-ink" href={articleListPath(1)}>Writing</a>
           <span aria-hidden="true" class="shrink-0 opacity-40">/</span>
           <span class="min-w-0 flex-1 truncate text-ink">{article.title}</span>
         </nav>
@@ -151,7 +151,7 @@ const eyecatchSources = article.eyecatch
             <div class="flex-1 text-left">
               {prevArticle && (
                 <a
-                  class="group inline-flex flex-col no-underline"
+                  class="group flex w-fit flex-col no-underline"
                   href={articlePath(prevArticle.id)}
                 >
                   <span class="text-xs font-sans text-ink-label mb-1.5 flex items-center gap-1.5 group-hover:text-ink transition-colors">
@@ -172,7 +172,7 @@ const eyecatchSources = article.eyecatch
                     </svg>
                     Previous
                   </span>
-                  <span class="font-serif text-sm sm:text-base text-ink font-normal leading-snug group-hover:text-amber-800 dark:group-hover:text-amber-400 transition-colors">
+                  <span class="font-serif text-sm sm:text-base text-ink-body font-normal leading-snug group-hover:text-ink transition-colors">
                     {prevArticle.data.title}
                   </span>
                 </a>
@@ -182,7 +182,7 @@ const eyecatchSources = article.eyecatch
             <div class="flex-1 text-right">
               {nextArticle && (
                 <a
-                  class="group inline-flex flex-col items-end no-underline"
+                  class="group ml-auto flex w-fit flex-col items-end no-underline"
                   href={articlePath(nextArticle.id)}
                 >
                   <span class="text-xs font-sans text-ink-label mb-1.5 flex items-center gap-1.5 group-hover:text-ink transition-colors">
@@ -203,7 +203,7 @@ const eyecatchSources = article.eyecatch
                       <path d="m12 5 7 7-7 7"></path>
                     </svg>
                   </span>
-                  <span class="font-serif text-sm sm:text-base text-ink font-normal leading-snug group-hover:text-amber-800 dark:group-hover:text-amber-400 transition-colors">
+                  <span class="font-serif text-sm sm:text-base text-ink-body font-normal leading-snug group-hover:text-ink transition-colors">
                     {nextArticle.data.title}
                   </span>
                 </a>

@@ -10,7 +10,7 @@ const { backUrl = '/article/page/1', backLabel = 'Writing' } = Astro.props
 <aside class="hidden min-[1280px]:block fixed left-0 top-0 bottom-0 z-50 pointer-events-none" aria-label="Article navigation">
   <div class="relative flex flex-col gap-6 pt-[200px] pl-12 pointer-events-auto">
     <a
-      class="flex items-center gap-2 w-fit text-sm font-medium text-ink-label hover:text-ink transition-colors duration-300 active:scale-[0.97] px-3 py-2 -mx-3 -my-2 rounded"
+      class="flex items-center gap-2 w-fit text-sm font-medium text-ink-label hover:text-ink transition-colors duration-150 px-3 py-2 -mx-3 -my-2 rounded"
       href={backUrl}
     >
       <svg
@@ -36,7 +36,7 @@ const { backUrl = '/article/page/1', backLabel = 'Writing' } = Astro.props
   <button
     id="back-to-top-btn"
     type="button"
-    class="fixed bottom-16 left-12 flex items-center gap-2 w-fit text-sm font-medium text-ink-label hover:text-ink transition-[opacity,filter] duration-300 opacity-0 blur-[4px] pointer-events-none cursor-pointer px-3 py-2 -mx-3 -my-2 rounded"
+    class="fixed bottom-16 left-12 flex items-center gap-2 w-fit text-sm font-medium text-ink-label hover:text-ink transition-[opacity,filter] duration-150 opacity-0 blur-[4px] pointer-events-none cursor-pointer px-3 py-2 -mx-3 -my-2 rounded"
     inert
   >
     <svg
